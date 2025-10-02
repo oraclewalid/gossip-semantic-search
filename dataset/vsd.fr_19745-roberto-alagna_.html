@@ -1,0 +1,1138 @@
+
+<!doctype html>
+<html lang="fr" >
+  <head><meta charset="UTF-8"/><script>if(navigator.userAgent.match(/MSIE|Internet Explorer/i)||navigator.userAgent.match(/Trident\/7\..*?rv:11/i)){var href=document.location.href;if(!href.match(/[?&]nowprocket/)){if(href.indexOf("?")==-1){if(href.indexOf("#")==-1){document.location.href=href+"?nowprocket=1"}else{document.location.href=href.replace("#","?nowprocket=1#")}}else{if(href.indexOf("#")==-1){document.location.href=href+"&nowprocket=1"}else{document.location.href=href.replace("#","&nowprocket=1#")}}}}</script><script>class RocketLazyLoadScripts{constructor(){this.v="1.2.3",this.triggerEvents=["keydown","mousedown","mousemove","touchmove","touchstart","touchend","wheel"],this.userEventHandler=this._triggerListener.bind(this),this.touchStartHandler=this._onTouchStart.bind(this),this.touchMoveHandler=this._onTouchMove.bind(this),this.touchEndHandler=this._onTouchEnd.bind(this),this.clickHandler=this._onClick.bind(this),this.interceptedClicks=[],window.addEventListener("pageshow",t=>{this.persisted=t.persisted}),window.addEventListener("DOMContentLoaded",()=>{this._preconnect3rdParties()}),this.delayedScripts={normal:[],async:[],defer:[]},this.trash=[],this.allJQueries=[]}_addUserInteractionListener(t){if(document.hidden){t._triggerListener();return}this.triggerEvents.forEach(e=>window.addEventListener(e,t.userEventHandler,{passive:!0})),window.addEventListener("touchstart",t.touchStartHandler,{passive:!0}),window.addEventListener("mousedown",t.touchStartHandler),document.addEventListener("visibilitychange",t.userEventHandler)}_removeUserInteractionListener(){this.triggerEvents.forEach(t=>window.removeEventListener(t,this.userEventHandler,{passive:!0})),document.removeEventListener("visibilitychange",this.userEventHandler)}_onTouchStart(t){"HTML"!==t.target.tagName&&(window.addEventListener("touchend",this.touchEndHandler),window.addEventListener("mouseup",this.touchEndHandler),window.addEventListener("touchmove",this.touchMoveHandler,{passive:!0}),window.addEventListener("mousemove",this.touchMoveHandler),t.target.addEventListener("click",this.clickHandler),this._renameDOMAttribute(t.target,"onclick","rocket-onclick"),this._pendingClickStarted())}_onTouchMove(t){window.removeEventListener("touchend",this.touchEndHandler),window.removeEventListener("mouseup",this.touchEndHandler),window.removeEventListener("touchmove",this.touchMoveHandler,{passive:!0}),window.removeEventListener("mousemove",this.touchMoveHandler),t.target.removeEventListener("click",this.clickHandler),this._renameDOMAttribute(t.target,"rocket-onclick","onclick"),this._pendingClickFinished()}_onTouchEnd(t){window.removeEventListener("touchend",this.touchEndHandler),window.removeEventListener("mouseup",this.touchEndHandler),window.removeEventListener("touchmove",this.touchMoveHandler,{passive:!0}),window.removeEventListener("mousemove",this.touchMoveHandler)}_onClick(t){t.target.removeEventListener("click",this.clickHandler),this._renameDOMAttribute(t.target,"rocket-onclick","onclick"),this.interceptedClicks.push(t),t.preventDefault(),t.stopPropagation(),t.stopImmediatePropagation(),this._pendingClickFinished()}_replayClicks(){window.removeEventListener("touchstart",this.touchStartHandler,{passive:!0}),window.removeEventListener("mousedown",this.touchStartHandler),this.interceptedClicks.forEach(t=>{t.target.dispatchEvent(new MouseEvent("click",{view:t.view,bubbles:!0,cancelable:!0}))})}_waitForPendingClicks(){return new Promise(t=>{this._isClickPending?this._pendingClickFinished=t:t()})}_pendingClickStarted(){this._isClickPending=!0}_pendingClickFinished(){this._isClickPending=!1}_renameDOMAttribute(t,e,r){t.hasAttribute&&t.hasAttribute(e)&&(event.target.setAttribute(r,event.target.getAttribute(e)),event.target.removeAttribute(e))}_triggerListener(){this._removeUserInteractionListener(this),"loading"===document.readyState?document.addEventListener("DOMContentLoaded",this._loadEverythingNow.bind(this)):this._loadEverythingNow()}_preconnect3rdParties(){let t=[];document.querySelectorAll("script[type=rocketlazyloadscript]").forEach(e=>{if(e.hasAttribute("src")){let r=new URL(e.src).origin;r!==location.origin&&t.push({src:r,crossOrigin:e.crossOrigin||"module"===e.getAttribute("data-rocket-type")})}}),t=[...new Map(t.map(t=>[JSON.stringify(t),t])).values()],this._batchInjectResourceHints(t,"preconnect")}async _loadEverythingNow(){this.lastBreath=Date.now(),this._delayEventListeners(this),this._delayJQueryReady(this),this._handleDocumentWrite(),this._registerAllDelayedScripts(),this._preloadAllScripts(),await this._loadScriptsFromList(this.delayedScripts.normal),await this._loadScriptsFromList(this.delayedScripts.defer),await this._loadScriptsFromList(this.delayedScripts.async);try{await this._triggerDOMContentLoaded(),await this._triggerWindowLoad()}catch(t){console.error(t)}window.dispatchEvent(new Event("rocket-allScriptsLoaded")),this._waitForPendingClicks().then(()=>{this._replayClicks()}),this._emptyTrash()}_registerAllDelayedScripts(){document.querySelectorAll("script[type=rocketlazyloadscript]").forEach(t=>{t.hasAttribute("data-rocket-src")?t.hasAttribute("async")&&!1!==t.async?this.delayedScripts.async.push(t):t.hasAttribute("defer")&&!1!==t.defer||"module"===t.getAttribute("data-rocket-type")?this.delayedScripts.defer.push(t):this.delayedScripts.normal.push(t):this.delayedScripts.normal.push(t)})}async _transformScript(t){return new Promise((await this._littleBreath(),navigator.userAgent.indexOf("Firefox/")>0||""===navigator.vendor)?e=>{let r=document.createElement("script");[...t.attributes].forEach(t=>{let e=t.nodeName;"type"!==e&&("data-rocket-type"===e&&(e="type"),"data-rocket-src"===e&&(e="src"),r.setAttribute(e,t.nodeValue))}),t.text&&(r.text=t.text),r.hasAttribute("src")?(r.addEventListener("load",e),r.addEventListener("error",e)):(r.text=t.text,e());try{t.parentNode.replaceChild(r,t)}catch(i){e()}}:async e=>{function r(){t.setAttribute("data-rocket-status","failed"),e()}try{let i=t.getAttribute("data-rocket-type"),n=t.getAttribute("data-rocket-src");t.text,i?(t.type=i,t.removeAttribute("data-rocket-type")):t.removeAttribute("type"),t.addEventListener("load",function r(){t.setAttribute("data-rocket-status","executed"),e()}),t.addEventListener("error",r),n?(t.removeAttribute("data-rocket-src"),t.src=n):t.src="data:text/javascript;base64,"+window.btoa(unescape(encodeURIComponent(t.text)))}catch(s){r()}})}async _loadScriptsFromList(t){let e=t.shift();return e&&e.isConnected?(await this._transformScript(e),this._loadScriptsFromList(t)):Promise.resolve()}_preloadAllScripts(){this._batchInjectResourceHints([...this.delayedScripts.normal,...this.delayedScripts.defer,...this.delayedScripts.async],"preload")}_batchInjectResourceHints(t,e){var r=document.createDocumentFragment();t.forEach(t=>{let i=t.getAttribute&&t.getAttribute("data-rocket-src")||t.src;if(i){let n=document.createElement("link");n.href=i,n.rel=e,"preconnect"!==e&&(n.as="script"),t.getAttribute&&"module"===t.getAttribute("data-rocket-type")&&(n.crossOrigin=!0),t.crossOrigin&&(n.crossOrigin=t.crossOrigin),t.integrity&&(n.integrity=t.integrity),r.appendChild(n),this.trash.push(n)}}),document.head.appendChild(r)}_delayEventListeners(t){let e={};function r(t,r){!function t(r){!e[r]&&(e[r]={originalFunctions:{add:r.addEventListener,remove:r.removeEventListener},eventsToRewrite:[]},r.addEventListener=function(){arguments[0]=i(arguments[0]),e[r].originalFunctions.add.apply(r,arguments)},r.removeEventListener=function(){arguments[0]=i(arguments[0]),e[r].originalFunctions.remove.apply(r,arguments)});function i(t){return e[r].eventsToRewrite.indexOf(t)>=0?"rocket-"+t:t}}(t),e[t].eventsToRewrite.push(r)}function i(t,e){let r=t[e];Object.defineProperty(t,e,{get:()=>r||function(){},set(i){t["rocket"+e]=r=i}})}r(document,"DOMContentLoaded"),r(window,"DOMContentLoaded"),r(window,"load"),r(window,"pageshow"),r(document,"readystatechange"),i(document,"onreadystatechange"),i(window,"onload"),i(window,"onpageshow")}_delayJQueryReady(t){let e;function r(r){if(r&&r.fn&&!t.allJQueries.includes(r)){r.fn.ready=r.fn.init.prototype.ready=function(e){return t.domReadyFired?e.bind(document)(r):document.addEventListener("rocket-DOMContentLoaded",()=>e.bind(document)(r)),r([])};let i=r.fn.on;r.fn.on=r.fn.init.prototype.on=function(){if(this[0]===window){function t(t){return t.split(" ").map(t=>"load"===t||0===t.indexOf("load.")?"rocket-jquery-load":t).join(" ")}"string"==typeof arguments[0]||arguments[0]instanceof String?arguments[0]=t(arguments[0]):"object"==typeof arguments[0]&&Object.keys(arguments[0]).forEach(e=>{let r=arguments[0][e];delete arguments[0][e],arguments[0][t(e)]=r})}return i.apply(this,arguments),this},t.allJQueries.push(r)}e=r}r(window.jQuery),Object.defineProperty(window,"jQuery",{get:()=>e,set(t){r(t)}})}async _triggerDOMContentLoaded(){this.domReadyFired=!0,await this._littleBreath(),document.dispatchEvent(new Event("rocket-DOMContentLoaded")),await this._littleBreath(),window.dispatchEvent(new Event("rocket-DOMContentLoaded")),await this._littleBreath(),document.dispatchEvent(new Event("rocket-readystatechange")),await this._littleBreath(),document.rocketonreadystatechange&&document.rocketonreadystatechange()}async _triggerWindowLoad(){await this._littleBreath(),window.dispatchEvent(new Event("rocket-load")),await this._littleBreath(),window.rocketonload&&window.rocketonload(),await this._littleBreath(),this.allJQueries.forEach(t=>t(window).trigger("rocket-jquery-load")),await this._littleBreath();let t=new Event("rocket-pageshow");t.persisted=this.persisted,window.dispatchEvent(t),await this._littleBreath(),window.rocketonpageshow&&window.rocketonpageshow({persisted:this.persisted})}_handleDocumentWrite(){let t=new Map;document.write=document.writeln=function(e){let r=document.currentScript;r||console.error("WPRocket unable to document.write this: "+e);let i=document.createRange(),n=r.parentElement,s=t.get(r);void 0===s&&(s=r.nextSibling,t.set(r,s));let a=document.createDocumentFragment();i.setStart(a,0),a.appendChild(i.createContextualFragment(e)),n.insertBefore(a,s)}}async _littleBreath(){Date.now()-this.lastBreath>45&&(await this._requestAnimFrame(),this.lastBreath=Date.now())}async _requestAnimFrame(){return document.hidden?new Promise(t=>setTimeout(t)):new Promise(t=>requestAnimationFrame(t))}_emptyTrash(){this.trash.forEach(t=>t.remove())}static run(){let t=new RocketLazyLoadScripts;t._addUserInteractionListener(t)}}RocketLazyLoadScripts.run();</script>
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <meta name='robots' content='index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' />
+
+	<!-- This site is optimized with the Yoast SEO Premium plugin v25.4 (Yoast SEO v25.4) - https://yoast.com/wordpress/plugins/seo/ -->
+	<title>Roberto Alagna - VSD</title>
+	<meta name="description" content="En quelques années, le ténor est devenu l’une des figures majeures de l’art lyrique.&nbsp; Il se produit dans tous les opéras de la planète,  et a singulièrement dépoussiéré l’image du chant classique.Au propre comme au figuré, Roberto  Alagna est un ténor&nbsp;: une voix unique dans le monde lyrique et une star incontournable dans ce milieu attaché aux traditions – qu’il n’a d’ailleurs jamais manqué de bousculer" />
+	<link rel="canonical" href="https://vsd.fr/19745-roberto-alagna/" />
+	<meta property="og:locale" content="fr_FR" />
+	<meta property="og:type" content="article" />
+	<meta property="og:title" content="Roberto Alagna - VSD" />
+	<meta property="og:description" content="En quelques années, le ténor est devenu l’une des figures majeures de l’art lyrique.&nbsp; Il se produit dans tous les opéras de la planète,  et a singulièrement dépoussiéré l’image du chant classique.Au propre comme au figuré, Roberto  Alagna est un ténor&nbsp;: une voix unique dans le monde lyrique et une star incontournable dans ce milieu attaché aux traditions – qu’il n’a d’ailleurs jamais manqué de bousculer" />
+	<meta property="og:url" content="https://vsd.fr/19745-roberto-alagna/" />
+	<meta property="og:site_name" content="VSD" />
+	<meta property="article:publisher" content="https://www.facebook.com/VSDMag" />
+	<meta property="article:published_time" content="2006-05-10T17:08:00+00:00" />
+	<meta name="author" content="La Rédaction" />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:creator" content="@vsdmag" />
+	<meta name="twitter:site" content="@vsdmag" />
+	<meta name="twitter:label1" content="Écrit par" />
+	<meta name="twitter:data1" content="La Rédaction" />
+	<meta name="twitter:label2" content="Durée de lecture estimée" />
+	<meta name="twitter:data2" content="5 minutes" />
+	<script type="application/ld+json" class="yoast-schema-graph">{"@context":"https://schema.org","@graph":[{"@type":"NewsArticle","@id":"https://vsd.fr/19745-roberto-alagna/#article","isPartOf":{"@id":"https://vsd.fr/19745-roberto-alagna/"},"author":{"name":"La Rédaction","@id":"https://vsd.fr/#/schema/person/5b2bbc273f6e7352e4ef6e70046131d3"},"headline":"Roberto Alagna","datePublished":"2006-05-10T17:08:00+00:00","mainEntityOfPage":{"@id":"https://vsd.fr/19745-roberto-alagna/"},"wordCount":990,"commentCount":0,"publisher":{"@id":"https://vsd.fr/#organization"},"image":{"@id":"https://vsd.fr/19745-roberto-alagna/#primaryimage"},"thumbnailUrl":"https://vsd.fr/wp-content/uploads/2023/06/1309_1_f50d2dafea1e0ef7d0303fdb34186016.jpg","articleSection":["Société"],"inLanguage":"fr-FR","potentialAction":[{"@type":"CommentAction","name":"Comment","target":["https://vsd.fr/19745-roberto-alagna/#respond"]}],"copyrightYear":"2006","copyrightHolder":{"@id":"https://vsd.fr/#organization"}},{"@type":"WebPage","@id":"https://vsd.fr/19745-roberto-alagna/","url":"https://vsd.fr/19745-roberto-alagna/","name":"Roberto Alagna - VSD","isPartOf":{"@id":"https://vsd.fr/#website"},"primaryImageOfPage":{"@id":"https://vsd.fr/19745-roberto-alagna/#primaryimage"},"image":{"@id":"https://vsd.fr/19745-roberto-alagna/#primaryimage"},"thumbnailUrl":"https://vsd.fr/wp-content/uploads/2023/06/1309_1_f50d2dafea1e0ef7d0303fdb34186016.jpg","datePublished":"2006-05-10T17:08:00+00:00","description":"En quelques années, le ténor est devenu l’une des figures majeures de l’art lyrique.&nbsp; Il se produit dans tous les opéras de la planète, \u2028et a singulièrement dépoussiéré l’image du chant classique.Au propre comme au figuré, Roberto \u2028Alagna est un ténor&nbsp;: une voix unique dans le monde lyrique et une star incontournable dans ce milieu attaché aux traditions – qu’il n’a d’ailleurs jamais manqué de bousculer","breadcrumb":{"@id":"https://vsd.fr/19745-roberto-alagna/#breadcrumb"},"inLanguage":"fr-FR","potentialAction":[{"@type":"ReadAction","target":["https://vsd.fr/19745-roberto-alagna/"]}]},{"@type":"ImageObject","inLanguage":"fr-FR","@id":"https://vsd.fr/19745-roberto-alagna/#primaryimage","url":"https://vsd.fr/wp-content/uploads/2023/06/1309_1_f50d2dafea1e0ef7d0303fdb34186016.jpg","contentUrl":"https://vsd.fr/wp-content/uploads/2023/06/1309_1_f50d2dafea1e0ef7d0303fdb34186016.jpg","width":480,"height":360},{"@type":"BreadcrumbList","@id":"https://vsd.fr/19745-roberto-alagna/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://vsd.fr/"},{"@type":"ListItem","position":2,"name":"Société","item":"https://vsd.fr/societe/"},{"@type":"ListItem","position":3,"name":"Roberto Alagna"}]},{"@type":"WebSite","@id":"https://vsd.fr/#website","url":"https://vsd.fr/","name":"VSD","description":"Le magazine sur l’actualité et les people – Voir Savoir Découvrir","publisher":{"@id":"https://vsd.fr/#organization"},"potentialAction":[{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://vsd.fr/?s={search_term_string}"},"query-input":{"@type":"PropertyValueSpecification","valueRequired":true,"valueName":"search_term_string"}}],"inLanguage":"fr-FR"},{"@type":"Organization","@id":"https://vsd.fr/#organization","name":"VSD","url":"https://vsd.fr/","logo":{"@type":"ImageObject","inLanguage":"fr-FR","@id":"https://vsd.fr/#/schema/logo/image/","url":"https://vsd.fr/wp-content/uploads/2023/06/vsd-google-serp.png","contentUrl":"https://vsd.fr/wp-content/uploads/2023/06/vsd-google-serp.png","width":696,"height":696,"caption":"VSD"},"image":{"@id":"https://vsd.fr/#/schema/logo/image/"},"sameAs":["https://www.facebook.com/VSDMag","https://x.com/vsdmag"]},{"@type":"Person","@id":"https://vsd.fr/#/schema/person/5b2bbc273f6e7352e4ef6e70046131d3","name":"La Rédaction","image":{"@type":"ImageObject","inLanguage":"fr-FR","@id":"https://vsd.fr/#/schema/person/image/","url":"https://secure.gravatar.com/avatar/6f01f7217db0691595a5c0b5dc3735d0?s=96&d=mm&r=g","contentUrl":"https://secure.gravatar.com/avatar/6f01f7217db0691595a5c0b5dc3735d0?s=96&d=mm&r=g","caption":"La Rédaction"},"sameAs":["https://vsd.fr.global.prod.fastly.net"],"url":"https://vsd.fr/author/vsd-fr-global-prod-_0zx5o1981kfe/"}]}</script>
+	<!-- / Yoast SEO Premium plugin. -->
+
+
+
+      <meta property="og:image" content="https://vsd.fr/wp-content/uploads/2023/06/1309_1_f50d2dafea1e0ef7d0303fdb34186016.jpg" />
+      <meta property="og:image:width" content="480" />
+      <meta property="og:image:height" content="360" />
+      <meta property="og:image:type" content="image/jpeg"  />
+
+    <link data-minify="1" rel='stylesheet' id='contact-form-7-css' href='https://vsd.fr/wp-content/cache/min/1/wp-content/plugins/contact-form-7/includes/css/styles.css?ver=1752491728' type='text/css' media='all' />
+<link data-minify="1" rel='stylesheet' id='mailerlite_forms.css-css' href='https://vsd.fr/wp-content/cache/min/1/wp-content/plugins/official-mailerlite-sign-up-forms/assets/css/mailerlite_forms.css?ver=1752491728' type='text/css' media='all' />
+<style id='rocket-lazyload-inline-css' type='text/css'>
+.rll-youtube-player{position:relative;padding-bottom:56.23%;height:0;overflow:hidden;max-width:100%;}.rll-youtube-player:focus-within{outline: 2px solid currentColor;outline-offset: 5px;}.rll-youtube-player iframe{position:absolute;top:0;left:0;width:100%;height:100%;z-index:100;background:0 0}.rll-youtube-player img{bottom:0;display:block;left:0;margin:auto;max-width:100%;width:100%;position:absolute;right:0;top:0;border:none;height:auto;-webkit-transition:.4s all;-moz-transition:.4s all;transition:.4s all}.rll-youtube-player img:hover{-webkit-filter:brightness(75%)}.rll-youtube-player .play{height:100%;width:100%;left:0;top:0;position:absolute;background:url(https://vsd.fr/wp-content/plugins/wp-rocket/assets/img/youtube.png) no-repeat center;background-color: transparent !important;cursor:pointer;border:none;}
+</style>
+            <!-- MailerLite Universal -->
+            <script type="rocketlazyloadscript">
+                (function (m, a, i, l, e, r) {
+                    m['MailerLiteObject'] = e;
+
+                    function f() {
+                        var c = {a: arguments, q: []};
+                        var r = this.push(c);
+                        return "number" != typeof r ? r : f.bind(c.q);
+                    }
+
+                    f.q = f.q || [];
+                    m[e] = m[e] || f.bind(f.q);
+                    m[e].q = m[e].q || f.q;
+                    r = a.createElement(i);
+                    var _ = a.getElementsByTagName(i)[0];
+                    r.async = 1;
+                    r.src = l + '?' + (~~(new Date().getTime() / 10000000));
+                    _.parentNode.insertBefore(r, _);
+                })(window, document, 'script', 'https://static.mailerlite.com/js/universal.js', 'ml');
+
+                var ml_account = ml('accounts', '2905516', 'x0x4s4w6r7', 'load');
+            </script>
+            <!-- End MailerLite Universal -->
+        <link rel="preload" as="image" fetchpriority="high" href="https://vsd.fr/wp-content/uploads/2023/06/1309_1_f50d2dafea1e0ef7d0303fdb34186016.jpg" imagesrcset="https://vsd.fr/wp-content/uploads/2023/06/1309_1_f50d2dafea1e0ef7d0303fdb34186016.jpg 480w, https://vsd.fr/wp-content/uploads/2023/06/1309_1_f50d2dafea1e0ef7d0303fdb34186016-300x225.jpg 300w, https://vsd.fr/wp-content/uploads/2023/06/1309_1_f50d2dafea1e0ef7d0303fdb34186016-192x144.jpg 192w, https://vsd.fr/wp-content/uploads/2023/06/1309_1_f50d2dafea1e0ef7d0303fdb34186016-384x288.jpg 384w, https://vsd.fr/wp-content/uploads/2023/06/1309_1_f50d2dafea1e0ef7d0303fdb34186016-90x67.jpg 90w, https://vsd.fr/wp-content/uploads/2023/06/1309_1_f50d2dafea1e0ef7d0303fdb34186016-180x135.jpg 180w, https://vsd.fr/wp-content/uploads/2023/06/1309_1_f50d2dafea1e0ef7d0303fdb34186016-407x305.jpg 407w" imagesizes="(max-width: 480px) 100vw, 480px" /><link rel="icon" href="https://vsd.fr/wp-content/uploads/2023/06/cropped-vsd-google-serp-32x32.png" sizes="32x32" />
+<link rel="icon" href="https://vsd.fr/wp-content/uploads/2023/06/cropped-vsd-google-serp-192x192.png" sizes="192x192" />
+<link rel="apple-touch-icon" href="https://vsd.fr/wp-content/uploads/2023/06/cropped-vsd-google-serp-180x180.png" />
+<meta name="msapplication-TileImage" content="https://vsd.fr/wp-content/uploads/2023/06/cropped-vsd-google-serp-270x270.png" />
+<noscript><style id="rocket-lazyload-nojs-css">.rll-youtube-player, [data-lazy-src]{display:none !important;}</style></noscript><style id="wpforms-css-vars-root">
+				:root {
+					--wpforms-field-border-radius: 3px;
+--wpforms-field-border-style: solid;
+--wpforms-field-border-size: 1px;
+--wpforms-field-background-color: #ffffff;
+--wpforms-field-border-color: rgba( 0, 0, 0, 0.25 );
+--wpforms-field-border-color-spare: rgba( 0, 0, 0, 0.25 );
+--wpforms-field-text-color: rgba( 0, 0, 0, 0.7 );
+--wpforms-field-menu-color: #ffffff;
+--wpforms-label-color: rgba( 0, 0, 0, 0.85 );
+--wpforms-label-sublabel-color: rgba( 0, 0, 0, 0.55 );
+--wpforms-label-error-color: #d63637;
+--wpforms-button-border-radius: 3px;
+--wpforms-button-border-style: none;
+--wpforms-button-border-size: 1px;
+--wpforms-button-background-color: #066aab;
+--wpforms-button-border-color: #066aab;
+--wpforms-button-text-color: #ffffff;
+--wpforms-page-break-color: #066aab;
+--wpforms-background-image: none;
+--wpforms-background-position: center center;
+--wpforms-background-repeat: no-repeat;
+--wpforms-background-size: cover;
+--wpforms-background-width: 100px;
+--wpforms-background-height: 100px;
+--wpforms-background-color: rgba( 0, 0, 0, 0 );
+--wpforms-background-url: none;
+--wpforms-container-padding: 0px;
+--wpforms-container-border-style: none;
+--wpforms-container-border-width: 1px;
+--wpforms-container-border-color: #000000;
+--wpforms-container-border-radius: 3px;
+--wpforms-field-size-input-height: 43px;
+--wpforms-field-size-input-spacing: 15px;
+--wpforms-field-size-font-size: 16px;
+--wpforms-field-size-line-height: 19px;
+--wpforms-field-size-padding-h: 14px;
+--wpforms-field-size-checkbox-size: 16px;
+--wpforms-field-size-sublabel-spacing: 5px;
+--wpforms-field-size-icon-size: 1;
+--wpforms-label-size-font-size: 16px;
+--wpforms-label-size-line-height: 19px;
+--wpforms-label-size-sublabel-font-size: 14px;
+--wpforms-label-size-sublabel-line-height: 17px;
+--wpforms-button-size-font-size: 17px;
+--wpforms-button-size-height: 41px;
+--wpforms-button-size-padding-h: 15px;
+--wpforms-button-size-margin-top: 10px;
+--wpforms-container-shadow-size-box-shadow: none;
+
+				}
+			</style>    <link rel="alternate" type="application/rss+xml" href="https://vsd.fr/feed">
+        <style>/*! tailwindcss v3.3.2 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica Neue,Arial,Noto Sans,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:initial}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-size:100%;font-weight:inherit;line-height:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}[type=button],[type=reset],[type=submit],button{-webkit-appearance:button;background-color:initial;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:initial}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]{display:none}*,::backdrop,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:#3b82f680;--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: }.container{width:100%;margin-right:auto;margin-left:auto;padding-right:1rem;padding-left:1rem}@media (min-width:100%){.container{max-width:100%}}@media (min-width:1170px){.container{max-width:1170px}}.sticky-header{position:sticky;top:5rem}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0}.pointer-events-none{pointer-events:none}.pointer-events-auto{pointer-events:auto}.visible{visibility:visible}.static{position:static}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0}.inset-x-0{left:0;right:0}.-top-3{top:-.75rem}.-top-7{top:-1.75rem}.bottom-0{bottom:0}.bottom-8{bottom:2rem}.left-1\/2{left:50%}.left-3{left:.75rem}.left-\[-15px\]{left:-15px}.top-0{top:0}.top-20{top:5rem}.top-4{top:1rem}.top-6{top:1.5rem}.-z-10{z-index:-10}.z-10{z-index:10}.z-20{z-index:20}.z-50{z-index:50}.z-\[10000000000000001\]{z-index:10000000000000000}.z-\[2147483640\]{z-index:2147483640}.z-\[2147483647\]{z-index:2147483647}.z-\[9999999999999999\]{z-index:10000000000000000}.\!order-9{order:9!important}.order-10{order:10}.order-11{order:11}.order-12{order:12}.order-3{order:3}.order-5{order:5}.order-7{order:7}.order-last{order:9999}.row-span-2{grid-row:span 2/span 2}.m-3{margin:.75rem}.mx-auto{margin-left:auto;margin-right:auto}.my-6{margin-top:1.5rem;margin-bottom:1.5rem}.my-8{margin-top:2rem;margin-bottom:2rem}.-mt-12{margin-top:-3rem}.-mt-20{margin-top:-5rem}.mb-1{margin-bottom:.25rem}.mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.ml-2{margin-left:.5rem}.ml-4{margin-left:1rem}.ml-auto{margin-left:auto}.mr-2{margin-right:.5rem}.mt-10{margin-top:2.5rem}.mt-2{margin-top:.5rem}.mt-20{margin-top:5rem}.mt-6{margin-top:1.5rem}.mt-8{margin-top:2rem}.block{display:block}.inline-block{display:inline-block}.inline{display:inline}.flex{display:flex}.inline-flex{display:inline-flex}.table{display:table}.grid{display:grid}.contents{display:contents}.hidden{display:none}.aspect-\[3\/4\]{aspect-ratio:3/4}.aspect-square{aspect-ratio:1/1}.aspect-video{aspect-ratio:16/9}.\!h-\[30vh\]{height:30vh!important}.h-10{height:2.5rem}.h-12{height:3rem}.h-14{height:3.5rem}.h-20{height:5rem}.h-24{height:6rem}.h-6{height:1.5rem}.h-60{height:15rem}.h-8{height:2rem}.h-96{height:24rem}.h-\[400px\]{height:400px}.h-\[40px\]{height:40px}.h-\[80\%\]{height:80%}.h-full{height:100%}.h-max{height:-moz-max-content;height:max-content}.h-min{height:-moz-min-content;height:min-content}.h-px{height:1px}.max-h-40{max-height:10rem}.max-h-6{max-height:1.5rem}.max-h-full{max-height:100%}.min-h-\[150px\]{min-height:150px}.min-h-\[250px\]{min-height:250px}.min-h-screen{min-height:100vh}.\!w-full{width:100%!important}.w-10{width:2.5rem}.w-12{width:3rem}.w-14{width:3.5rem}.w-16{width:4rem}.w-20{width:5rem}.w-24{width:6rem}.w-28{width:7rem}.w-3{width:.75rem}.w-32{width:8rem}.w-36{width:9rem}.w-4{width:1rem}.w-40{width:10rem}.w-48{width:12rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-60{width:15rem}.w-64{width:16rem}.w-8{width:2rem}.w-\[140px\]{width:140px}.w-\[300px\]{width:300px}.w-\[calc\(100\%_\+30px\)\]{width:calc(100% + 30px)}.w-auto{width:auto}.w-full{width:100%}.w-max{width:-moz-max-content;width:max-content}.w-min{width:-moz-min-content;width:min-content}.max-w-7xl{max-width:80rem}.max-w-\[100vw\]{max-width:100vw}.max-w-\[1500px\]{max-width:1500px}.max-w-\[800px\]{max-width:800px}.max-w-\[850px\]{max-width:850px}.max-w-\[calc\(100vw_-_32px\)\]{max-width:calc(100vw - 32px)}.max-w-full{max-width:100%}.flex-shrink-0,.shrink-0{flex-shrink:0}.flex-grow{flex-grow:1}.-translate-x-1\/2{--tw-translate-x:-50%}.-translate-x-1\/2,.-translate-y-20{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-y-20{--tw-translate-y:-5rem}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(.4,0,.6,1) infinite}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.resize{resize:both}.scroll-m-20{scroll-margin:5rem}.scroll-mt-20{scroll-margin-top:5rem}.list-inside{list-style-position:inside}.\!list-none{list-style-type:none!important}.list-\[\'\2022\'\]{list-style-type:"•"}.list-decimal{list-style-type:decimal}.list-disc{list-style-type:disc}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid-cols-5{grid-template-columns:repeat(5,minmax(0,1fr))}.grid-cols-6{grid-template-columns:repeat(6,minmax(0,1fr))}.grid-cols-8{grid-template-columns:repeat(8,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.content-center{align-content:center}.content-start{align-content:flex-start}.content-end{align-content:flex-end}.content-between{align-content:space-between}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.justify-items-start{justify-items:start}.justify-items-center{justify-items:center}.gap-1{gap:.25rem}.gap-10{gap:2.5rem}.gap-14{gap:3.5rem}.gap-2{gap:.5rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-6{gap:1.5rem}.gap-8{gap:2rem}.gap-x-10{-moz-column-gap:2.5rem;column-gap:2.5rem}.gap-x-2{-moz-column-gap:.5rem;column-gap:.5rem}.gap-x-3{-moz-column-gap:.75rem;column-gap:.75rem}.gap-x-6{-moz-column-gap:1.5rem;column-gap:1.5rem}.gap-y-1{row-gap:.25rem}.gap-y-10{row-gap:2.5rem}.gap-y-4{row-gap:1rem}.gap-y-6{row-gap:1.5rem}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem*var(--tw-space-y-reverse))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.space-y-6>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem*var(--tw-space-y-reverse))}.place-self-end{place-self:end}.place-self-center{place-self:center}.self-start{align-self:flex-start}.self-center{align-self:center}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.hyphens-auto{-webkit-hyphens:auto;hyphens:auto}.whitespace-nowrap{white-space:nowrap}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.rounded-sm{border-radius:.125rem}.rounded-t-2xl{border-top-left-radius:1rem;border-top-right-radius:1rem}.border{border-width:1px}.border-0{border-width:0}.border-2{border-width:2px}.border-t{border-top-width:1px}.border-none{border-style:none}.border-black{--tw-border-opacity:1;border-color:rgb(0 0 0/var(--tw-border-opacity))}.border-black\/40{border-color:#0006}.border-gray-100{--tw-border-opacity:1;border-color:rgb(243 244 246/var(--tw-border-opacity))}.border-primary{--tw-border-opacity:1;border-color:rgb(254 149 38/var(--tw-border-opacity))}.border-white{--tw-border-opacity:1;border-color:rgb(255 255 255/var(--tw-border-opacity))}.bg-black{--tw-bg-opacity:1;background-color:rgb(0 0 0/var(--tw-bg-opacity))}.bg-black\/20{background-color:#0003}.bg-black\/60{background-color:#0009}.bg-gray-100{--tw-bg-opacity:1;background-color:rgb(243 244 246/var(--tw-bg-opacity))}.bg-gray-200{--tw-bg-opacity:1;background-color:rgb(229 231 235/var(--tw-bg-opacity))}.bg-gray-300{--tw-bg-opacity:1;background-color:rgb(209 213 219/var(--tw-bg-opacity))}.bg-gray-50{--tw-bg-opacity:1;background-color:rgb(249 250 251/var(--tw-bg-opacity))}.bg-primary{--tw-bg-opacity:1;background-color:rgb(254 149 38/var(--tw-bg-opacity))}.bg-primary-100{--tw-bg-opacity:1;background-color:rgb(255 240 212/var(--tw-bg-opacity))}.bg-primary-200{--tw-bg-opacity:1;background-color:rgb(255 220 169/var(--tw-bg-opacity))}.bg-primary-50{--tw-bg-opacity:1;background-color:rgb(255 248 237/var(--tw-bg-opacity))}.bg-primary\/40{background-color:#fe952666}.bg-red-600{--tw-bg-opacity:1;background-color:rgb(220 38 38/var(--tw-bg-opacity))}.bg-secondary-50{--tw-bg-opacity:1;background-color:rgb(252 254 232/var(--tw-bg-opacity))}.bg-slate-600{--tw-bg-opacity:1;background-color:rgb(71 85 105/var(--tw-bg-opacity))}.bg-transparent{background-color:initial}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity))}.bg-white\/60{background-color:#fff9}.bg-gradient-to-br{background-image:linear-gradient(to bottom right,var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right,var(--tw-gradient-stops))}.bg-gradient-to-tr{background-image:linear-gradient(to top right,var(--tw-gradient-stops))}.from-black{--tw-gradient-from:#000 var(--tw-gradient-from-position);--tw-gradient-to:#0000 var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-black\/40{--tw-gradient-from:#0006 var(--tw-gradient-from-position);--tw-gradient-to:#0000 var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-black\/90{--tw-gradient-from:#000000e6 var(--tw-gradient-from-position);--tw-gradient-to:#0000 var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-blue-50{--tw-gradient-from:#eff6ff var(--tw-gradient-from-position);--tw-gradient-to:#eff6ff00 var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-gray-300{--tw-gradient-from:#d1d5db var(--tw-gradient-from-position);--tw-gradient-to:#d1d5db00 var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-primary{--tw-gradient-from:#fe9526 var(--tw-gradient-from-position);--tw-gradient-to:#fe952600 var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-primary-100{--tw-gradient-from:#fff0d4 var(--tw-gradient-from-position);--tw-gradient-to:#fff0d400 var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-secondary-50{--tw-gradient-from:#fcfee8 var(--tw-gradient-from-position);--tw-gradient-to:#fcfee800 var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.via-black{--tw-gradient-to:#0000 var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),#000 var(--tw-gradient-via-position),var(--tw-gradient-to)}.via-primary-800\/80{--tw-gradient-to:#9c3c1000 var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),#9c3c10cc var(--tw-gradient-via-position),var(--tw-gradient-to)}.via-primary-900\/80{--tw-gradient-to:#7e331000 var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),#7e3310cc var(--tw-gradient-via-position),var(--tw-gradient-to)}.via-primary\/10{--tw-gradient-to:#fe952600 var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),#fe95261a var(--tw-gradient-via-position),var(--tw-gradient-to)}.via-primary\/60{--tw-gradient-to:#fe952600 var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),#fe952699 var(--tw-gradient-via-position),var(--tw-gradient-to)}.via-65\%{--tw-gradient-via-position:65%}.to-black{--tw-gradient-to:#000 var(--tw-gradient-to-position)}.to-black\/40{--tw-gradient-to:#0006 var(--tw-gradient-to-position)}.to-black\/90{--tw-gradient-to:#000000e6 var(--tw-gradient-to-position)}.to-blue-50{--tw-gradient-to:#eff6ff var(--tw-gradient-to-position)}.to-primary-800{--tw-gradient-to:#9c3c10 var(--tw-gradient-to-position)}.to-primary-900{--tw-gradient-to:#7e3310 var(--tw-gradient-to-position)}.to-secondary{--tw-gradient-to:#fbee04 var(--tw-gradient-to-position)}.to-secondary-100{--tw-gradient-to:#f8ffc2 var(--tw-gradient-to-position)}.to-secondary-50{--tw-gradient-to:#fcfee8 var(--tw-gradient-to-position)}.bg-cover{background-size:cover}.bg-no-repeat{background-repeat:no-repeat}.object-contain{-o-object-fit:contain;object-fit:contain}.object-cover{-o-object-fit:cover;object-fit:cover}.\!p-0{padding:0!important}.p-0{padding:0}.p-1{padding:.25rem}.p-10{padding:2.5rem}.p-2{padding:.5rem}.p-3{padding:.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-1{padding-left:.25rem;padding-right:.25rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-10{padding-top:2.5rem;padding-bottom:2.5rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-1{padding-bottom:.25rem}.pb-14{padding-bottom:3.5rem}.pb-20{padding-bottom:5rem}.pb-4{padding-bottom:1rem}.pl-12{padding-left:3rem}.pl-2{padding-left:.5rem}.pr-10{padding-right:2.5rem}.pt-20{padding-top:5rem}.text-center{text-align:center}.text-right{text-align:right}.font-core{font-family:Georgia,Lora Fallback,ui-serif,Cambria,Times New Roman,Times,serif}.font-title{font-family:Titling Gothic Cond,Zing Fallback,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica Neue,Arial,Noto Sans,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-5xl{font-size:3rem;line-height:1}.text-\[0\.6rem\]{font-size:.6rem}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-light{font-weight:300}.font-medium{font-weight:500}.font-normal{font-weight:400}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.lowercase{text-transform:lowercase}.italic{font-style:italic}.\!leading-\[30px\]{line-height:30px!important}.leading-4{line-height:1rem}.leading-6{line-height:1.5rem}.leading-7{line-height:1.75rem}.leading-8{line-height:2rem}.tracking-\[-\.03em\]{letter-spacing:-.03em}.\!text-black{color:rgb(0 0 0/var(--tw-text-opacity))!important}.\!text-black,.\!text-white{--tw-text-opacity:1!important}.\!text-white{color:rgb(255 255 255/var(--tw-text-opacity))!important}.text-black{--tw-text-opacity:1;color:rgb(0 0 0/var(--tw-text-opacity))}.text-gray-300{--tw-text-opacity:1;color:rgb(209 213 219/var(--tw-text-opacity))}.text-gray-400{--tw-text-opacity:1;color:rgb(156 163 175/var(--tw-text-opacity))}.text-gray-500{--tw-text-opacity:1;color:rgb(107 114 128/var(--tw-text-opacity))}.text-gray-600{--tw-text-opacity:1;color:rgb(75 85 99/var(--tw-text-opacity))}.text-gray-800{--tw-text-opacity:1;color:rgb(31 41 55/var(--tw-text-opacity))}.text-primary{--tw-text-opacity:1;color:rgb(254 149 38/var(--tw-text-opacity))}.text-primary-600{--tw-text-opacity:1;color:rgb(238 102 8/var(--tw-text-opacity))}.text-red-500{--tw-text-opacity:1;color:rgb(239 68 68/var(--tw-text-opacity))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity))}.opacity-80{opacity:.8}.bg-blend-difference{background-blend-mode:difference}.shadow-lg{--tw-shadow:0 10px 15px -3px #0000001a,0 4px 6px -4px #0000001a;--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.shadow-lg,.shadow-xl{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px #0000001a,0 8px 10px -6px #0000001a;--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color),0 8px 10px -6px var(--tw-shadow-color)}.brightness-\[\.90\]{--tw-brightness:brightness(.90)}.brightness-\[\.90\],.drop-shadow-lg{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.drop-shadow-lg{--tw-drop-shadow:drop-shadow(0 10px 8px #0000000a) drop-shadow(0 4px 3px #0000001a)}.drop-shadow-md{--tw-drop-shadow:drop-shadow(0 4px 3px #00000012) drop-shadow(0 2px 2px #0000000f)}.drop-shadow-md,.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-2xl{--tw-backdrop-blur:blur(40px)}.backdrop-blur-2xl,.backdrop-blur-\[5px\]{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-\[5px\]{--tw-backdrop-blur:blur(5px)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-shadow{transition-property:box-shadow;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-300{transition-duration:.3s}.line-clamp-3{-webkit-line-clamp:3}.line-clamp-3,.line-clamp-5{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical}.line-clamp-5{-webkit-line-clamp:5}.readmore-\[450\]{max-height:450px;overflow:hidden}@font-face{font-family:Zing Fallback;src:local(Impact);size-adjust:94%;ascent-override:normal;descent-override:44%;line-gap-override:7%}@font-face{font-family:Lora Fallback;src:local(Georgia);size-adjust:105%;ascent-override:95%;descent-override:21%;line-gap-override:6%}#menu_header{display:flex;height:100%;white-space:nowrap}#menu_header a{display:block;height:100%;align-items:center;justify-content:center;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}@media (min-width:768px){#menu_header a{padding-left:1rem;padding-right:1rem}}@media (max-width:767px){#menu_header a{padding-left:.5rem;padding-right:.5rem}}#menu_header a:hover{--tw-text-opacity:1;color:rgb(254 149 38/var(--tw-text-opacity))}#menu_header .sub-menu{display:none}.menu-footer ul>:not([hidden])~:not([hidden]),.menu-footer>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem*var(--tw-space-y-reverse))}.menu-footer a,.menu-footer ul a{font-size:.875rem;line-height:1.25rem}.menu-footer>li>a{font-weight:700}html[logged-in]{margin-top:0!important}html[logged-in] body footer{margin-bottom:60px}html[logged-in] #wpadminbar{position:fixed;top:auto;bottom:0}html[logged-in] #wpadminbar .menupop .ab-sub-wrapper{bottom:32px}.content-style{color:var(--tw-prose-body);max-width:65ch}.content-style :where(p):not(:where([class~=not-prose],[class~=not-prose] *)){margin-top:1.25em;margin-bottom:1.25em}.content-style :where([class~=lead]):not(:where([class~=not-prose],[class~=not-prose] *)){color:var(--tw-prose-lead);font-size:1.25em;line-height:1.6;margin-top:1.2em;margin-bottom:1.2em}.content-style :where(a):not(:where([class~=not-prose],[class~=not-prose] *)){color:var(--tw-prose-links);text-decoration:underline;font-weight:500}.content-style :where(strong):not(:where([class~=not-prose],[class~=not-prose] *)){color:var(--tw-prose-bold);font-weight:600}.content-style :where(a strong):not(:where([class~=not-prose],[class~=not-prose] *)){color:inherit}.content-style :where(blockquote strong):not(:where([class~=not-prose],[class~=not-prose] *)){color:inherit}.content-style :where(thead th strong):not(:where([class~=not-prose],[class~=not-prose] *)){color:inherit}.content-style :where(ol):not(:where([class~=not-prose],[class~=not-prose] *)){list-style-type:decimal;margin-top:1.25em;margin-bottom:1.25em;padding-left:1.625em}.content-style :where(ol[type=A]):not(:where([class~=not-prose],[class~=not-prose] *)){list-style-type:upper-alpha}.content-style :where(ol[type=a]):not(:where([class~=not-prose],[class~=not-prose] *)){list-style-type:lower-alpha}.content-style :where(ol[type=A s]):not(:where([class~=not-prose],[class~=not-prose] *)){list-style-type:upper-alpha}.content-style :where(ol[type=a s]):not(:where([class~=not-prose],[class~=not-prose] *)){list-style-type:lower-alpha}.content-style :where(ol[type=I]):not(:where([class~=not-prose],[class~=not-prose] *)){list-style-type:upper-roman}.content-style :where(ol[type=i]):not(:where([class~=not-prose],[class~=not-prose] *)){list-style-type:lower-roman}.content-style :where(ol[type=I s]):not(:where([class~=not-prose],[class~=not-prose] *)){list-style-type:upper-roman}.content-style :where(ol[type=i s]):not(:where([class~=not-prose],[class~=not-prose] *)){list-style-type:lower-roman}.content-style :where(ol[type="1"]):not(:where([class~=not-prose],[class~=not-prose] *)){list-style-type:decimal}.content-style :where(ul):not(:where([class~=not-prose],[class~=not-prose] *)){list-style-type:disc;margin-top:1.25em;margin-bottom:1.25em;padding-left:1.625em}.content-style :where(ol>li):not(:where([class~=not-prose],[class~=not-prose] *))::marker{font-weight:400;color:var(--tw-prose-counters)}.content-style :where(ul>li):not(:where([class~=not-prose],[class~=not-prose] *))::marker{color:var(--tw-prose-bullets)}.content-style :where(dt):not(:where([class~=not-prose],[class~=not-prose] *)){color:var(--tw-prose-headings);font-weight:600;margin-top:1.25em}.content-style :where(hr):not(:where([class~=not-prose],[class~=not-prose] *)){border-color:var(--tw-prose-hr);border-top-width:1px;margin-top:3em;margin-bottom:3em}.content-style :where(blockquote):not(:where([class~=not-prose],[class~=not-prose] *)){font-weight:500;font-style:italic;color:var(--tw-prose-quotes);border-left-width:.25rem;border-left-color:var(--tw-prose-quote-borders);quotes:"\201C""\201D""\2018""\2019";margin-top:1.6em;margin-bottom:1.6em}.content-style :where(blockquote p:first-of-type):not(:where([class~=not-prose],[class~=not-prose] *)):before{content:open-quote}.content-style :where(blockquote p:last-of-type):not(:where([class~=not-prose],[class~=not-prose] *)):after{content:close-quote}.content-style :where(h1):not(:where([class~=not-prose],[class~=not-prose] *)){color:var(--tw-prose-headings);font-weight:800;font-size:2.25em;margin-bottom:.8888889em;line-height:1.1111111}.content-style :where(h1 strong):not(:where([class~=not-prose],[class~=not-prose] *)){font-weight:900;color:inherit}.content-style :where(h2):not(:where([class~=not-prose],[class~=not-prose] *)){color:var(--tw-prose-headings);font-weight:700;font-size:1.5em;margin-top:2em;margin-bottom:1em}.content-style :where(h2 strong):not(:where([class~=not-prose],[class~=not-prose] *)){font-weight:800;color:inherit}.content-style :where(h3):not(:where([class~=not-prose],[class~=not-prose] *)){color:var(--tw-prose-headings);font-weight:600;font-size:1.25em;margin-top:1.6em;margin-bottom:.6em;line-height:1.6}.content-style :where(h3 strong):not(:where([class~=not-prose],[class~=not-prose] *)){font-weight:700;color:inherit}.content-style :where(h4):not(:where([class~=not-prose],[class~=not-prose] *)){color:var(--tw-prose-headings);font-weight:600;margin-top:1.5em;margin-bottom:.5em;line-height:1.5}.content-style :where(h4 strong):not(:where([class~=not-prose],[class~=not-prose] *)){font-weight:700;color:inherit}.content-style :where(img):not(:where([class~=not-prose],[class~=not-prose] *)){margin-top:2em;margin-bottom:2em}.content-style :where(picture):not(:where([class~=not-prose],[class~=not-prose] *)){display:block;margin-top:2em;margin-bottom:2em}.content-style :where(kbd):not(:where([class~=not-prose],[class~=not-prose] *)){font-weight:500;font-family:inherit;color:var(--tw-prose-kbd);box-shadow:0 0 0 1px rgb(var(--tw-prose-kbd-shadows)/10%),0 3px 0 rgb(var(--tw-prose-kbd-shadows)/10%);font-size:.875em;padding:.1875em .375em}.content-style :where(code):not(:where([class~=not-prose],[class~=not-prose] *)){color:var(--tw-prose-code);font-weight:600;font-size:.875em}.content-style :where(code):not(:where([class~=not-prose],[class~=not-prose] *)):before{content:"`"}.content-style :where(code):not(:where([class~=not-prose],[class~=not-prose] *)):after{content:"`"}.content-style :where(a code):not(:where([class~=not-prose],[class~=not-prose] *)){color:inherit}.content-style :where(h1 code):not(:where([class~=not-prose],[class~=not-prose] *)){color:inherit}.content-style :where(h2 code):not(:where([class~=not-prose],[class~=not-prose] *)){color:inherit;font-size:.875em}.content-style :where(h3 code):not(:where([class~=not-prose],[class~=not-prose] *)){color:inherit;font-size:.9em}.content-style :where(h4 code):not(:where([class~=not-prose],[class~=not-prose] *)){color:inherit}.content-style :where(blockquote code):not(:where([class~=not-prose],[class~=not-prose] *)){color:inherit}.content-style :where(thead th code):not(:where([class~=not-prose],[class~=not-prose] *)){color:inherit}.content-style :where(pre):not(:where([class~=not-prose],[class~=not-prose] *)){color:var(--tw-prose-pre-code);background-color:var(--tw-prose-pre-bg);overflow-x:auto;font-weight:400;font-size:.875em;line-height:1.7142857;margin-top:1.7142857em;margin-bottom:1.7142857em;padding:.8571429em 1.1428571em}.content-style :where(pre code):not(:where([class~=not-prose],[class~=not-prose] *)){background-color:initial;border-width:0;border-radius:0;padding:0;font-weight:inherit;color:inherit;font-size:inherit;font-family:inherit;line-height:inherit}.content-style :where(pre code):not(:where([class~=not-prose],[class~=not-prose] *)):before{content:none}.content-style :where(pre code):not(:where([class~=not-prose],[class~=not-prose] *)):after{content:none}.content-style :where(table):not(:where([class~=not-prose],[class~=not-prose] *)){width:100%;table-layout:auto;text-align:left;margin-top:2em;margin-bottom:2em;font-size:.875em;line-height:1.7142857}.content-style :where(thead):not(:where([class~=not-prose],[class~=not-prose] *)){border-bottom-width:1px;border-bottom-color:var(--tw-prose-th-borders)}.content-style :where(thead th):not(:where([class~=not-prose],[class~=not-prose] *)){color:var(--tw-prose-headings);font-weight:600;vertical-align:bottom;padding-right:.5714286em;padding-bottom:.5714286em;padding-left:.5714286em}.content-style :where(tbody tr):not(:where([class~=not-prose],[class~=not-prose] *)){border-bottom-width:1px;border-bottom-color:var(--tw-prose-td-borders)}.content-style :where(tbody tr:last-child):not(:where([class~=not-prose],[class~=not-prose] *)){border-bottom-width:0}.content-style :where(tbody td):not(:where([class~=not-prose],[class~=not-prose] *)){vertical-align:initial}.content-style :where(tfoot):not(:where([class~=not-prose],[class~=not-prose] *)){border-top-width:1px;border-top-color:var(--tw-prose-th-borders)}.content-style :where(tfoot td):not(:where([class~=not-prose],[class~=not-prose] *)){vertical-align:top}.content-style :where(figcaption):not(:where([class~=not-prose],[class~=not-prose] *)){color:var(--tw-prose-captions);font-size:.875em;line-height:1.4285714;margin-top:.8571429em}.content-style{--tw-prose-body:#374151;--tw-prose-headings:#111827;--tw-prose-lead:#4b5563;--tw-prose-links:#111827;--tw-prose-bold:#111827;--tw-prose-counters:#6b7280;--tw-prose-bullets:#d1d5db;--tw-prose-hr:#e5e7eb;--tw-prose-quotes:#111827;--tw-prose-quote-borders:#e5e7eb;--tw-prose-captions:#6b7280;--tw-prose-kbd:#111827;--tw-prose-kbd-shadows:17 24 39;--tw-prose-code:#111827;--tw-prose-pre-code:#e5e7eb;--tw-prose-pre-bg:#1f2937;--tw-prose-th-borders:#d1d5db;--tw-prose-td-borders:#e5e7eb;--tw-prose-invert-body:#d1d5db;--tw-prose-invert-headings:#fff;--tw-prose-invert-lead:#9ca3af;--tw-prose-invert-links:#fff;--tw-prose-invert-bold:#fff;--tw-prose-invert-counters:#9ca3af;--tw-prose-invert-bullets:#4b5563;--tw-prose-invert-hr:#374151;--tw-prose-invert-quotes:#f3f4f6;--tw-prose-invert-quote-borders:#374151;--tw-prose-invert-captions:#9ca3af;--tw-prose-invert-kbd:#fff;--tw-prose-invert-kbd-shadows:255 255 255;--tw-prose-invert-code:#fff;--tw-prose-invert-pre-code:#d1d5db;--tw-prose-invert-pre-bg:#00000080;--tw-prose-invert-th-borders:#4b5563;--tw-prose-invert-td-borders:#374151;font-size:1rem;line-height:1.75}.content-style :where(video):not(:where([class~=not-prose],[class~=not-prose] *)){margin-top:2em;margin-bottom:2em}.content-style :where(li):not(:where([class~=not-prose],[class~=not-prose] *)){margin-top:.5em;margin-bottom:.5em}.content-style :where(ol>li):not(:where([class~=not-prose],[class~=not-prose] *)){padding-left:.375em}.content-style :where(ul>li):not(:where([class~=not-prose],[class~=not-prose] *)){padding-left:.375em}.content-style :where(.prose>ul>li p):not(:where([class~=not-prose],[class~=not-prose] *)){margin-top:.75em;margin-bottom:.75em}.content-style :where(.prose>ul>li>:first-child):not(:where([class~=not-prose],[class~=not-prose] *)){margin-top:1.25em}.content-style :where(.prose>ul>li>:last-child):not(:where([class~=not-prose],[class~=not-prose] *)){margin-bottom:1.25em}.content-style :where(.prose>ol>li>:first-child):not(:where([class~=not-prose],[class~=not-prose] *)){margin-top:1.25em}.content-style :where(.prose>ol>li>:last-child):not(:where([class~=not-prose],[class~=not-prose] *)){margin-bottom:1.25em}.content-style :where(ul ul,ul ol,ol ul,ol ol):not(:where([class~=not-prose],[class~=not-prose] *)){margin-top:.75em;margin-bottom:.75em}.content-style :where(dl):not(:where([class~=not-prose],[class~=not-prose] *)){margin-top:1.25em;margin-bottom:1.25em}.content-style :where(dd):not(:where([class~=not-prose],[class~=not-prose] *)){margin-top:.5em;padding-left:1.625em}.content-style :where(tbody td,tfoot td):not(:where([class~=not-prose],[class~=not-prose] *)){padding:.5714286em}.content-style :where(figure):not(:where([class~=not-prose],[class~=not-prose] *)){margin-top:2em;margin-bottom:2em}.content-style :where(.prose>:first-child):not(:where([class~=not-prose],[class~=not-prose] *)){margin-top:0}.content-style :where(.prose>:last-child):not(:where([class~=not-prose],[class~=not-prose] *)){margin-bottom:0}.content-style{font-size:1.125rem;line-height:1.7777778}.content-style :where(p):not(:where([class~=not-prose],[class~=not-prose] *)){margin-top:1.3333333em;margin-bottom:1.3333333em}.content-style :where([class~=lead]):not(:where([class~=not-prose],[class~=not-prose] *)){font-size:1.2222222em;line-height:1.4545455;margin-top:1.0909091em;margin-bottom:1.0909091em}.content-style :where(blockquote):not(:where([class~=not-prose],[class~=not-prose] *)){margin-top:1.6666667em;margin-bottom:1.6666667em;padding-left:1em}.content-style :where(h1):not(:where([class~=not-prose],[class~=not-prose] *)){font-size:2.6666667em;margin-top:0;margin-bottom:.8333333em;line-height:1}.content-style :where(h2):not(:where([class~=not-prose],[class~=not-prose] *)){font-size:1.6666667em;margin-top:1.8666667em;margin-bottom:1.0666667em;line-height:1.3333333}.content-style :where(h3):not(:where([class~=not-prose],[class~=not-prose] *)){font-size:1.3333333em;margin-top:1.6666667em;margin-bottom:.6666667em;line-height:1.5}.content-style :where(h4):not(:where([class~=not-prose],[class~=not-prose] *)){margin-top:1.7777778em;margin-bottom:.4444444em;line-height:1.5555556}.content-style :where(img):not(:where([class~=not-prose],[class~=not-prose] *)){margin-top:1.7777778em;margin-bottom:1.7777778em}.content-style :where(picture):not(:where([class~=not-prose],[class~=not-prose] *)){margin-top:1.7777778em;margin-bottom:1.7777778em}.content-style :where(picture>img):not(:where([class~=not-prose],[class~=not-prose] *)){margin-top:0;margin-bottom:0}.content-style :where(video):not(:where([class~=not-prose],[class~=not-prose] *)){margin-top:1.7777778em;margin-bottom:1.7777778em}.content-style :where(kbd):not(:where([class~=not-prose],[class~=not-prose] *)){font-size:.8888889em;border-radius:.3125rem;padding:.2222222em .4444444em}.content-style :where(code):not(:where([class~=not-prose],[class~=not-prose] *)){font-size:.8888889em}.content-style :where(h2 code):not(:where([class~=not-prose],[class~=not-prose] *)){font-size:.8666667em}.content-style :where(h3 code):not(:where([class~=not-prose],[class~=not-prose] *)){font-size:.875em}.content-style :where(pre):not(:where([class~=not-prose],[class~=not-prose] *)){font-size:.8888889em;line-height:1.75;margin-top:2em;margin-bottom:2em;border-radius:.375rem;padding:1em 1.5em}.content-style :where(ol):not(:where([class~=not-prose],[class~=not-prose] *)){margin-top:1.3333333em;margin-bottom:1.3333333em;padding-left:1.5555556em}.content-style :where(ul):not(:where([class~=not-prose],[class~=not-prose] *)){margin-top:1.3333333em;margin-bottom:1.3333333em;padding-left:1.5555556em}.content-style :where(li):not(:where([class~=not-prose],[class~=not-prose] *)){margin-top:.6666667em;margin-bottom:.6666667em}.content-style :where(ol>li):not(:where([class~=not-prose],[class~=not-prose] *)){padding-left:.4444444em}.content-style :where(ul>li):not(:where([class~=not-prose],[class~=not-prose] *)){padding-left:.4444444em}.content-style :where(.prose-lg>ul>li p):not(:where([class~=not-prose],[class~=not-prose] *)){margin-top:.8888889em;margin-bottom:.8888889em}.content-style :where(.prose-lg>ul>li>:first-child):not(:where([class~=not-prose],[class~=not-prose] *)){margin-top:1.3333333em}.content-style :where(.prose-lg>ul>li>:last-child):not(:where([class~=not-prose],[class~=not-prose] *)){margin-bottom:1.3333333em}.content-style :where(.prose-lg>ol>li>:first-child):not(:where([class~=not-prose],[class~=not-prose] *)){margin-top:1.3333333em}.content-style :where(.prose-lg>ol>li>:last-child):not(:where([class~=not-prose],[class~=not-prose] *)){margin-bottom:1.3333333em}.content-style :where(ul ul,ul ol,ol ul,ol ol):not(:where([class~=not-prose],[class~=not-prose] *)){margin-top:.8888889em;margin-bottom:.8888889em}.content-style :where(dl):not(:where([class~=not-prose],[class~=not-prose] *)){margin-top:1.3333333em;margin-bottom:1.3333333em}.content-style :where(dt):not(:where([class~=not-prose],[class~=not-prose] *)){margin-top:1.3333333em}.content-style :where(dd):not(:where([class~=not-prose],[class~=not-prose] *)){margin-top:.6666667em;padding-left:1.5555556em}.content-style :where(hr):not(:where([class~=not-prose],[class~=not-prose] *)){margin-top:3.1111111em;margin-bottom:3.1111111em}.content-style :where(hr+*):not(:where([class~=not-prose],[class~=not-prose] *)){margin-top:0}.content-style :where(h2+*):not(:where([class~=not-prose],[class~=not-prose] *)){margin-top:0}.content-style :where(h3+*):not(:where([class~=not-prose],[class~=not-prose] *)){margin-top:0}.content-style :where(h4+*):not(:where([class~=not-prose],[class~=not-prose] *)){margin-top:0}.content-style :where(table):not(:where([class~=not-prose],[class~=not-prose] *)){font-size:.8888889em;line-height:1.5}.content-style :where(thead th):not(:where([class~=not-prose],[class~=not-prose] *)){padding-right:.75em;padding-bottom:.75em;padding-left:.75em}.content-style :where(thead th:first-child):not(:where([class~=not-prose],[class~=not-prose] *)){padding-left:0}.content-style :where(thead th:last-child):not(:where([class~=not-prose],[class~=not-prose] *)){padding-right:0}.content-style :where(tbody td,tfoot td):not(:where([class~=not-prose],[class~=not-prose] *)){padding:.75em}.content-style :where(tbody td:first-child,tfoot td:first-child):not(:where([class~=not-prose],[class~=not-prose] *)){padding-left:0}.content-style :where(tbody td:last-child,tfoot td:last-child):not(:where([class~=not-prose],[class~=not-prose] *)){padding-right:0}.content-style :where(figure):not(:where([class~=not-prose],[class~=not-prose] *)){margin-top:1.7777778em;margin-bottom:1.7777778em}.content-style :where(figure>*):not(:where([class~=not-prose],[class~=not-prose] *)){margin-top:0;margin-bottom:0}.content-style :where(figcaption):not(:where([class~=not-prose],[class~=not-prose] *)){font-size:.8888889em;line-height:1.5;margin-top:1em}.content-style :where(.prose-lg>:first-child):not(:where([class~=not-prose],[class~=not-prose] *)){margin-top:0}.content-style :where(.prose-lg>:last-child):not(:where([class~=not-prose],[class~=not-prose] *)){margin-bottom:0}.content-style{max-width:none;overflow-wrap:anywhere}.content-style>:first-child{margin-top:0!important}.content-style>:last-child{margin-bottom:0!important}.content-style iframe:not(:where([class~=not-prose],[class~=not-prose] *)){margin-left:auto!important;margin-right:auto!important}.content-style iframe:not(:where([class~=not-prose],[class~=not-prose] *)){max-width:100%!important}.content-style>:not(.not-prose) a{--tw-text-opacity:1;color:rgb(253 129 18/var(--tw-text-opacity));text-decoration-thickness:2px;text-underline-offset:2px}.content-style>:not(.not-prose) img{margin-left:auto;margin-right:auto;max-height:700px;width:auto}.content-style>:not(.not-prose) figcaption{margin-top:.25rem;text-align:center}.content-style h2.wp-block-heading,.content-style h3.wp-block-heading{scroll-margin-top:5rem;font-size:1.25rem;line-height:1.75rem;line-height:2.5rem;--tw-text-opacity:1;color:rgb(254 149 38/var(--tw-text-opacity))}@media (min-width:768px){.content-style h2.wp-block-heading,.content-style h3.wp-block-heading{font-size:1.5rem;line-height:2rem;line-height:3rem}}.content-style h2.wp-block-heading>span,.content-style h3.wp-block-heading>span{--tw-bg-opacity:1;background-color:rgb(0 0 0/var(--tw-bg-opacity));-webkit-box-decoration-break:clone;box-decoration-break:clone;padding-left:.5rem;padding-right:.5rem;padding-top:.25rem;padding-bottom:.25rem;--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity))}.content-style h5.wp-block-heading{text-decoration-line:underline}.content-style .wp-block-button{margin-left:auto;margin-right:auto;width:100%;max-width:-moz-max-content;max-width:max-content;cursor:pointer;border-radius:9999px;--tw-bg-opacity:1;background-color:rgb(254 149 38/var(--tw-bg-opacity));font-family:Titling Gothic Cond,Zing Fallback,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica Neue,Arial,Noto Sans,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.content-style .wp-block-button a{display:block;padding-top:.25rem;padding-bottom:.25rem;padding-left:1.5rem;padding-right:1.5rem;text-align:center;--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity));text-decoration-line:none}.wp-block-pullquote{margin-left:auto!important;margin-right:auto!important;width:auto}.wp-block-pullquote blockquote{margin:0;border-width:0;padding:0}.wp-block-pullquote p{position:relative;margin:0;border-radius:1rem;border-width:2px;--tw-border-opacity:1;border-color:rgb(254 149 38/var(--tw-border-opacity));padding:1rem;font-family:Titling Gothic Cond,Zing Fallback,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica Neue,Arial,Noto Sans,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-size:1.25rem;line-height:1.75rem;font-weight:700}.wp-block-pullquote p em:before{content:open-quote}.wp-block-pullquote p em:after{content:close-quote}.wp-block-pullquote p:after{border-width:2px;--tw-border-opacity:1;border-color:rgb(254 149 38/var(--tw-border-opacity));content:"";position:absolute;border-radius:0 100% 0 0;width:50px;height:50px;bottom:-50px;left:30px;border-bottom:none;border-left:none;z-index:3}.wp-block-pullquote p:before{content:"";position:absolute;width:80px;border:6px solid #fff;bottom:-3px;left:30px;z-index:2}.wp-block-pullquote cite{display:block;padding-top:.5rem;padding-bottom:.5rem;padding-left:6rem;font-weight:300;font-style:italic}.page-numbers{padding:.25rem .75rem}.page-numbers:not(.dots){--tw-bg-opacity:1;background-color:rgb(0 0 0/var(--tw-bg-opacity));font-family:Titling Gothic Cond,Zing Fallback,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica Neue,Arial,Noto Sans,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity))}.page-numbers.current{--tw-bg-opacity:1;background-color:rgb(254 149 38/var(--tw-bg-opacity));--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity))}@media (max-width:767px){.page-numbers.next,.page-numbers.prev{order:9999}}picture{overflow:hidden}picture.cover img{height:100%;width:100%;-o-object-fit:cover;object-fit:cover}picture.contain img{height:100%;width:100%;-o-object-fit:contain;object-fit:contain}.exclu-before:before{content:"exclu";vertical-align:top;pointer-events:none;z-index:10;margin-right:.5rem;display:inline-block;border-radius:.125rem;--tw-bg-opacity:1;background-color:rgb(254 149 38/var(--tw-bg-opacity));padding:.125rem .5rem;font-size:.875rem;line-height:1.25rem;font-weight:700;text-transform:uppercase}@media (min-width:768px){.exclu-before:before{margin-top:.375rem}}@media (max-width:767px){.exclu-before:before{margin-top:.25rem}}.exclu-image:before{content:"EXCLU VSD";pointer-events:none;position:absolute;z-index:10;--tw-bg-opacity:1;background-color:rgb(254 149 38/var(--tw-bg-opacity));padding:.125rem .75rem;font-family:Titling Gothic Cond,Zing Fallback,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica Neue,Arial,Noto Sans,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-size:1rem;line-height:1.5rem;font-weight:700;text-transform:uppercase}ol{display:inline-flex;gap:.5rem;font-size:.75rem;line-height:1rem}ol>li:not(:first-child) a{flex-shrink:0;cursor:pointer;-webkit-user-select:none;-moz-user-select:none;user-select:none;border-radius:.5rem;--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity));padding:.25rem;font-size:.75rem;line-height:1rem;--tw-text-opacity:1;color:rgb(254 149 38/var(--tw-text-opacity));transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}ol>li:not(:first-child) a:hover{--tw-bg-opacity:1;background-color:rgb(255 248 237/var(--tw-bg-opacity))}ol>li:not(:last-child){flex-shrink:0;font-weight:700}ol>li:not(:last-child):after{content:">";margin-left:.5rem;font-weight:400}ol>li.breadcrumb_last{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1}.ad-placeholder{width:100%;--tw-bg-opacity:1;background-color:rgb(250 250 250/var(--tw-bg-opacity));background-position:50%;background-repeat:no-repeat}@media (max-width:767px){.ad-placeholder{max-width:calc(100vw - 2rem)!important}}.ad-placeholder>*{position:sticky;top:5rem;display:flex;max-height:100%;width:100%;align-items:flex-start;justify-content:center;overflow:hidden}.readmore{position:relative}.readmore .readmore-button{position:absolute;bottom:.5rem;left:50%;z-index:10;width:-moz-max-content;width:max-content;max-width:100%;--tw-translate-x:-50%;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));--tw-bg-opacity:1;background-color:rgb(254 149 38/var(--tw-bg-opacity));padding-left:.75rem;padding-right:.75rem;padding-top:.25rem;padding-bottom:.25rem;font-family:Titling Gothic Cond,Zing Fallback,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica Neue,Arial,Noto Sans,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;--tw-text-opacity:1;color:rgb(0 0 0/var(--tw-text-opacity));--tw-shadow:0 4px 6px -1px #0000001a,0 2px 4px -2px #0000001a;--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color),0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.readmore .readmore-button:after{margin-left:.5rem;--tw-content:"▼";content:var(--tw-content)}.readmore:not(.readmore-no-backdrop):after{position:absolute;bottom:0;height:6rem;width:100%;--tw-content:"";content:var(--tw-content);background:linear-gradient(#ffffff0d 10%,#fff 75%,#fff)}#post-content.readmore #consent-block{display:block!important}.readmore-open{overflow:inherit}.st-adunit,.st-placement{z-index:2100000000!important}@media (min-width:768px){.md\:container{width:100%;margin-right:auto;margin-left:auto;padding-right:1rem;padding-left:1rem}@media (min-width:100%){.md\:container{max-width:100%}}@media (min-width:1170px){.md\:container{max-width:1170px}}}.marker\:text-primary ::marker{color:#fe9526}.marker\:text-primary::marker{color:#fe9526}.after\:absolute:after{content:var(--tw-content);position:absolute}.after\:inset-0:after{content:var(--tw-content);inset:0}.after\:bottom-4:after{content:var(--tw-content);bottom:1rem}.after\:bottom-6:after{content:var(--tw-content);bottom:1.5rem}.after\:right-4:after{content:var(--tw-content);right:1rem}.after\:right-6:after{content:var(--tw-content);right:1.5rem}.after\:top-1\/2:after{content:var(--tw-content);top:50%}.after\:z-\[5\]:after{content:var(--tw-content);z-index:5}.after\:inline-block:after{content:var(--tw-content);display:inline-block}.after\:flex:after{content:var(--tw-content);display:flex}.after\:h-8:after{content:var(--tw-content);height:2rem}.after\:w-8:after{content:var(--tw-content);width:2rem}.after\:-translate-y-1\/2:after{content:var(--tw-content);--tw-translate-y:-50%;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes bounce{0%,to{content:var(--tw-content);transform:translateY(-25%);animation-timing-function:cubic-bezier(.8,0,1,1)}50%{content:var(--tw-content);transform:none;animation-timing-function:cubic-bezier(0,0,.2,1)}}.after\:animate-bounce:after{content:var(--tw-content);animation:bounce 1s infinite}.after\:items-center:after{content:var(--tw-content);align-items:center}.after\:justify-center:after{content:var(--tw-content);justify-content:center}.after\:rounded-full:after{content:var(--tw-content);border-radius:9999px}.after\:bg-black:after{content:var(--tw-content);--tw-bg-opacity:1;background-color:rgb(0 0 0/var(--tw-bg-opacity))}.after\:bg-primary:after{content:var(--tw-content);--tw-bg-opacity:1;background-color:rgb(254 149 38/var(--tw-bg-opacity))}.after\:bg-\[linear-gradient\(180deg\2c rgba\(0\2c 0\2c 0\2c \.3\)_75\%\2c \#fff_99\%\)\;\]:after{content:var(--tw-content);background-image:linear-gradient(180deg,#0000004d 75%,#fff 99%);}.after\:text-gray-500:after{content:var(--tw-content);--tw-text-opacity:1;color:rgb(107 114 128/var(--tw-text-opacity))}.after\:text-white:after{content:var(--tw-content);--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity))}.after\:content-\[\'\'\]:after{--tw-content:"";content:var(--tw-content)}.after\:content-\[\'\279C\'\]:after{--tw-content:"➜";content:var(--tw-content)}.empty\:hidden:empty{display:none}.hover\:z-10:hover{z-index:10}.hover\:bg-gray-200:hover{--tw-bg-opacity:1;background-color:rgb(229 231 235/var(--tw-bg-opacity))}.hover\:bg-primary:hover{--tw-bg-opacity:1;background-color:rgb(254 149 38/var(--tw-bg-opacity))}.hover\:bg-primary-50:hover{--tw-bg-opacity:1;background-color:rgb(255 248 237/var(--tw-bg-opacity))}.hover\:text-pink-400:hover{--tw-text-opacity:1;color:rgb(244 114 182/var(--tw-text-opacity))}.hover\:text-primary:hover{--tw-text-opacity:1;color:rgb(254 149 38/var(--tw-text-opacity))}.hover\:text-primary\/80:hover{color:#fe9526cc}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity))}.hover\:shadow-2xl:hover{--tw-shadow:0 25px 50px -12px #00000040;--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.hover\:after\:\!content-\[\'\\2193\'\]:hover:after{--tw-content:"\2193"!important;content:var(--tw-content)!important}.focus\:outline-none:focus{outline:2px solid #0000;outline-offset:2px}.group:hover .group-hover\:scale-\[1\.1\]{--tw-scale-x:1.1;--tw-scale-y:1.1;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:text-primary{--tw-text-opacity:1;color:rgb(254 149 38/var(--tw-text-opacity))}@media (min-width:640px){.sm\:w-28{width:7rem}.sm\:w-40{width:10rem}.sm\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.sm\:grid-cols-6{grid-template-columns:repeat(6,minmax(0,1fr))}.sm\:grid-cols-8{grid-template-columns:repeat(8,minmax(0,1fr))}.sm\:gap-6{gap:1.5rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}}@media (max-width:639px){.-sm\:self-center{align-self:center}.-sm\:text-center{text-align:center}}@media (min-width:768px){.md\:left-6{left:1.5rem}.md\:top-2{top:.5rem}.md\:col-span-2{grid-column:span 2/span 2}.md\:col-span-3{grid-column:span 3/span 3}.md\:col-span-5{grid-column:span 5/span 5}.md\:col-start-2{grid-column-start:2}.md\:row-span-2{grid-row:span 2/span 2}.md\:row-start-1{grid-row-start:1}.md\:row-start-3{grid-row-start:3}.md\:flex{display:flex}.md\:grid{display:grid}.md\:hidden{display:none}.md\:\!h-\[250px\]{height:250px!important}.md\:\!h-\[350px\]{height:350px!important}.md\:\!h-\[600px\]{height:600px!important}.md\:\!h-\[90px\]{height:90px!important}.md\:h-20{height:5rem}.md\:h-\[250px\]{height:250px}.md\:h-\[350px\]{height:350px}.md\:h-\[600px\]{height:600px}.md\:h-\[75\%\]{height:75%}.md\:h-\[90px\]{height:90px}.md\:max-h-\[600px\]{max-height:600px}.md\:min-h-\[150px\]{min-height:150px}.md\:w-10{width:2.5rem}.md\:w-20{width:5rem}.md\:w-6{width:1.5rem}.md\:w-8{width:2rem}.md\:w-\[300px\]{width:300px}.md\:w-\[800px\]{width:800px}.md\:grid-cols-10{grid-template-columns:repeat(10,minmax(0,1fr))}.md\:grid-cols-11{grid-template-columns:repeat(11,minmax(0,1fr))}.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.md\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.md\:grid-cols-5{grid-template-columns:repeat(5,minmax(0,1fr))}.md\:grid-cols-6{grid-template-columns:repeat(6,minmax(0,1fr))}.md\:grid-cols-8{grid-template-columns:repeat(8,minmax(0,1fr))}.md\:flex-col{flex-direction:column}.md\:flex-wrap{flex-wrap:wrap}.md\:place-items-start{place-items:start}.md\:justify-center{justify-content:center}.md\:justify-items-start{justify-items:start}.md\:gap-10{gap:2.5rem}.md\:gap-20{gap:5rem}.md\:gap-3{gap:.75rem}.md\:gap-4{gap:1rem}.md\:gap-5{gap:1.25rem}.md\:gap-6{gap:1.5rem}.md\:gap-8{gap:2rem}.md\:place-self-end{place-self:end}.md\:rounded-2xl{border-radius:1rem}.md\:px-3{padding-left:.75rem;padding-right:.75rem}.md\:px-4{padding-left:1rem;padding-right:1rem}.md\:py-2{padding-top:.5rem;padding-bottom:.5rem}.md\:pl-20{padding-left:5rem}.md\:pt-\[4\.5rem\]{padding-top:4.5rem}.md\:text-3xl{font-size:1.875rem;line-height:2.25rem}.md\:text-4xl{font-size:2.25rem;line-height:2.5rem}.md\:text-5xl{font-size:3rem;line-height:1}.md\:text-lg{font-size:1.125rem;line-height:1.75rem}.md\:text-xl{font-size:1.25rem;line-height:1.75rem}.md\:\!leading-\[35px\]{line-height:35px!important}.md\:text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity))}.md\:line-clamp-2{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}}@media (max-width:767px){.-md\:bottom-11{bottom:2.75rem}.-md\:top-4{top:1rem}.-md\:\!order-10{order:10!important}.-md\:order-last{order:9999}.-md\:-mx-4{margin-left:-1rem;margin-right:-1rem}.-md\:mx-2{margin-left:.5rem;margin-right:.5rem}.-md\:-mt-6{margin-top:-1.5rem}.-md\:-mt-8{margin-top:-2rem}.-md\:grid{display:grid}.-md\:hidden{display:none}.-md\:\!h-\[250px\]{height:250px!important}.-md\:\!h-\[350px\]{height:350px!important}.-md\:\!h-\[600px\]{height:600px!important}.-md\:\!h-\[90px\]{height:90px!important}.-md\:h-\[250px\]{height:250px}.-md\:h-\[350px\]{height:350px}.-md\:h-\[600px\]{height:600px}.-md\:h-\[90px\]{height:90px}.-md\:max-h-\[480px\]{max-height:480px}.-md\:min-h-\[150px\]{min-height:150px}.-md\:w-16{width:4rem}.-md\:w-72{width:18rem}.-md\:w-max{width:-moz-max-content;width:max-content}.-md\:w-screen{width:100vw}.-md\:max-w-\[250px\]{max-width:250px}.-md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.-md\:flex-col{flex-direction:column}.-md\:items-center{align-items:center}.-md\:justify-center{justify-content:center}.-md\:justify-items-center{justify-items:center}.-md\:gap-3{gap:.75rem}.-md\:justify-self-center{justify-self:center}.-md\:overflow-x-auto{overflow-x:auto}.-md\:px-2{padding-left:.5rem;padding-right:.5rem}.-md\:px-4{padding-left:1rem;padding-right:1rem}.-md\:py-2{padding-top:.5rem;padding-bottom:.5rem}.-md\:text-center{text-align:center}.-md\:text-2xl{font-size:1.5rem;line-height:2rem}.-md\:text-sm{font-size:.875rem;line-height:1.25rem}.-md\:\!text-white{--tw-text-opacity:1!important;color:rgb(255 255 255/var(--tw-text-opacity))!important}.-md\:text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity))}}@media (min-width:1024px){.lg\:mx-auto{margin-left:auto;margin-right:auto}.lg\:grid{display:grid}.lg\:max-w-\[900px\]{max-width:900px}.lg\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.lg\:grid-cols-8{grid-template-columns:repeat(8,minmax(0,1fr))}.lg\:gap-6{gap:1.5rem}.lg\:p-4{padding:1rem}.lg\:px-8{padding-left:2rem;padding-right:2rem}}@media (max-width:1023px){.-lg\:hidden{display:none}.-lg\:flex-col{flex-direction:column}.-lg\:items-center{align-items:center}.-lg\:gap-2{gap:.5rem}}@media (min-width:1280px){.xl\:grid-cols-10{grid-template-columns:repeat(10,minmax(0,1fr))}.xl\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.xl\:pb-8{padding-bottom:2rem}}.\[\&\>\*\]\:m-0>*{margin:0}.\[\&\>\*\]\:rounded-full>*{border-radius:9999px}.\[\&\>\*\]\:bg-white>*{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity))}.\[\&\>\*\]\:p-2>*{padding:.5rem}.\[\&\>p\:first-of-type\]\:order-first>p:first-of-type{order:-9999}.\[\&\>p\:last-of-type\]\:order-11>p:last-of-type{order:11}.\[\&\>p\:last-of-type\~\*\]\:order-12>p:last-of-type~*{order:12}.\[\&\>p\]\:list-item>p{display:list-item}.\[\&\>p\]\:list-\[\'\279C\'\]>p{list-style-type:"➜"}.\[\&\>p\]\:pl-2>p{padding-left:.5rem}.\[\&_\*\]\:m-0 *{margin:0}.\[\&_svg\]\:h-5 svg{height:1.25rem}.\[\&_svg\]\:w-5 svg{width:1.25rem}</style>
+
+    <!-- Fonts -->
+    <style>
+      @font-face {
+        font-family: 'Lora';
+        font-style: normal;
+        font-weight: 400 700;
+        font-display: swap;
+        src: url(https://vsd.fr/wp-content/themes/youngid/assets/fonts/lora.woff2) format('woff2');
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: 'Titling Gothic Cond';
+        font-style: normal;
+        font-weight: 300 400 500 700;
+        font-display: swap;
+        src: url(https://vsd.fr/wp-content/themes/vsd/assets/fonts/TitlingGothicFBCond-Med.otf) format('opentype');
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: 'Titling Gothic Cond';
+        font-style: normal;
+        font-weight: 300;
+        font-display: swap;
+        src: url(https://vsd.fr/wp-content/themes/vsd/assets/fonts/TitlingGothicFBCond-Light.otf) format('opentype');
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+    </style>
+
+    <!-- Datalayer -->
+    <script type="rocketlazyloadscript" defer>
+      window.dataLayer_datas = {
+          ...{"post_id":19745,"post_type":"post","post_slug":"roberto-alagna","post_author_id":1,"post_author_slug":"vsd-fr-global-prod-_0zx5o1981kfe","post_date_publish":"2006-05-10","post_term_main_category":false,"post_term_main_category_slug":null,"post_term_main_thema":false,"post_has_video":false,"post_has_digiteka_inread_manager":true,"post_has_slideshow":false,"post_is_discover_partners":null,"post_term_category_societe":true,"disable_ads":false,"page_type":"article","ym_is_active":true,"user_logged":false},
+          'vp_width': window.innerWidth,
+          'vp_height': window.innerHeight,
+          'vp_is_mobile': window.innerWidth < 768,
+          'vp_is_desktop': window.innerWidth >= 768,
+      };
+      console.group('window.dataLayer_datas');
+      console.table(window.dataLayer_datas);
+      console.groupEnd();
+
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push( window.dataLayer_datas );
+    </script>
+
+          <!-- Yield Manager. ID: ym -->
+      <script type="rocketlazyloadscript" defer async data-rocket-src="https://TXZoW9tTEuMMDY5ra.ay.delivery/manager/TXZoW9tTEuMMDY5ra" data-rocket-type="text/javascript" referrerpolicy="no-referrer-when-downgrade"></script>
+    
+    <script type="rocketlazyloadscript">
+      // Consent queue
+      window.cq = window.cq || [];
+      window.didomiEventListeners = window.didomiEventListeners || [];
+      window.didomiEventListeners.push({
+        event: 'consent.changed',
+        listener: function (context) {
+          for(const {vendor, check, callback} of [...window.cq]) {
+            const status = Didomi.getUserConsentStatusForVendor(vendor);
+            if(
+              Didomi.isConsentRequired() &&
+              ((check === 'set' && status === undefined)
+              || (check === 'invalid' && status)
+              || (!check && !status))
+            ) continue;
+            callback();
+            cq.shift();
+          }
+        }
+      });
+      window.didomiEventListeners.push({
+        event: 'sync.ready',
+        listener: function () {
+          for(const {vendor, check, callback} of [...window.cq]) {
+            const status = Didomi.getUserConsentStatusForVendor(vendor);
+            if(
+              Didomi.isConsentRequired() &&
+              ((check === 'set' && status === undefined)
+              || (check === 'invalid' && status)
+              || (!check && !status))
+            ) continue;
+            callback();
+            cq.shift();
+          }
+        }
+      });
+
+      // Load async script
+      const loadedScripts = [];
+      const knownScripts = {
+        swiper: 'https://vsd.fr/wp-content/themes/youngid/assets/js/swiper/swiper-bundle.min.js',
+      };
+      function loadScript(url, callback) {
+        let scriptEl;
+
+        url = knownScripts[url] || url;
+
+        if(!loadedScripts.includes(url)) {
+          scriptEl = document.createElement('script');
+          scriptEl.type = "text/javascript";
+          scriptEl.src = url;
+          document.head.append(scriptEl);
+        } else {
+          scriptEl = document.querySelector(`script[src="${url}"]`);
+        }
+        
+        scriptEl.addEventListener('load', callback);
+        loadedScripts.push(url);
+      }
+    </script>
+
+        <!-- Taboola. ID: taboola -->
+    <script type="rocketlazyloadscript" async defer data-rocket-type="text/javascript">
+      window._taboola = window._taboola || [];
+      _taboola.push({"article":"auto"});
+
+      window.cq = window.cq || [];
+      window.cq.push({
+        vendor: '42',
+        check: 'set',
+        callback: () => {
+          !function (e, f, u, i) {
+            if (!document.getElementById(i)){
+              e.async = 1;
+              e.src = u;
+              e.id = i;
+              f.parentNode.insertBefore(e, f);
+            }
+          }(document.createElement('script'),
+          document.getElementsByTagName('script')[0],
+          '//cdn.taboola.com/libtrc/publicnetwork/loader.js',
+          'tb_loader_script');
+          if(window.performance && typeof window.performance.mark == 'function')
+            {window.performance.mark('tbl_ic');}
+        }
+      });
+    </script>
+    
+    
+          <!-- NotifAdz. ID: notifadz -->
+      <script type="rocketlazyloadscript" data-rocket-type="text/javascript">
+        window._nAdzq=window._nAdzq||[];(function(){
+        window._nAdzq.push(["setIds","9b86434d3737b818"]);
+        var e="https://notifpush.com/scripts/";
+        var t=document.createElement("script");
+        t.type="text/javascript";
+        t.defer=true;
+        t.async=true;
+        t.src=e+"nadz-sdk.js";
+        var s=document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(t,s)})();
+      </script>
+    
+    <script type="rocketlazyloadscript" data-minify="1" defer data-rocket-src="https://vsd.fr/wp-content/cache/min/1/wp-content/themes/youngid/assets/js/readmore.js?ver=1752491728"></script>
+  </head>
+
+  <body class="font-core min-h-screen flex flex-col ">
+    <header>
+      <!-- Header -->
+      <div class="fixed top-4 container mx-auto inset-x-0 h-12 flex justify-between items-center gap-4 md:gap-8 z-[2147483640]">  
+        <a href="https://vsd.fr" class="block flex-shrink-0">
+                      <img
+              alt="Le magazine sur l’actualité et les people – Voir Savoir Découvrir sur VSD"
+              src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E"
+              class="-md:w-16 w-20 block"
+            data-lazy-src="https://vsd.fr/wp-content/themes/vsd/assets/images/logo_vsd.png?v=1758893179" ><noscript><img
+              alt="Le magazine sur l’actualité et les people – Voir Savoir Découvrir sur VSD"
+              src="https://vsd.fr/wp-content/themes/vsd/assets/images/logo_vsd.png?v=1758893179"
+              class="-md:w-16 w-20 block"
+            ></noscript>
+                  </a>
+
+        <div class="bg-primary-100 -md:px-2 -md:py-2 md:py-2 md:px-4 flex items-center rounded-sm gap-2 overflow-hidden shadow-lg">
+          <button aria-label="Ouvrir le menu" onclick="toggleBurgerMenu()" class="flex-shrink-0 w-6 md:w-8 h-full hover:text-pink-400">
+            <svg width="25" height="25" viewBox="0 0 24 23" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_147_841)">
+<path fill="currentColor" d="M4.73014 12.1081C4.73014 11.875 4.73742 11.6493 4.75925 11.4235H0.545785C0.240146 11.4235 0 11.7003 0 11.9697V13.3388C0 13.6447 0.240146 13.885 0.545785 13.885H4.91207C4.78836 13.3097 4.73014 12.7198 4.73014 12.1081ZM0.545785 5.96177C0.240146 5.96177 0 6.2385 0 6.50794V7.87703C0 8.18289 0.240146 8.4232 0.545785 8.4232H5.53062C5.94542 7.50563 6.51304 6.67544 7.19709 5.96177H0.545785ZM14.7362 0.5H0.545785C0.240146 0.5 0 0.77673 0 1.04618V2.41526C0 2.72112 0.240146 2.96144 0.545785 2.96144H14.7362C15.0055 2.96144 15.282 2.72112 15.282 2.41526V1.04618C15.282 0.77673 15.0055 0.5 14.7362 0.5Z" fill="black"/>
+<path fill="currentColor" d="M23.7744 20.1333L20.3614 16.7178C20.1941 16.5795 19.9903 16.4775 19.7866 16.4775H19.2408C20.1577 15.2832 20.7399 13.7831 20.7399 12.1081C20.7399 8.21933 17.5306 5.00781 13.6446 5.00781C12.3566 5.00781 11.1486 5.35737 10.1007 5.9618C9.06733 6.55895 8.20135 7.41099 7.58279 8.42324C7.03701 9.31897 6.6877 10.3385 6.58582 11.4236C6.56399 11.6493 6.54944 11.8751 6.54944 12.1081C6.54944 12.7198 6.62949 13.317 6.77503 13.885C7.56096 16.9509 10.3336 19.2084 13.6446 19.2084C15.282 19.2084 16.7811 18.6622 18.0109 17.7082V18.2835C18.0109 18.4947 18.0764 18.6986 18.2511 18.8661L21.6277 22.2452C21.6641 22.2816 21.6932 22.3107 21.7295 22.3325C21.8314 22.4126 21.9479 22.4636 22.0643 22.4855C22.1152 22.4928 22.1662 22.5 22.2171 22.5C22.2681 22.5 22.319 22.4928 22.3699 22.4855C22.4864 22.4636 22.5955 22.4126 22.6901 22.3325C22.7265 22.3107 22.7556 22.2816 22.7847 22.2452L23.738 21.2912C24.0801 20.9853 24.0801 20.4683 23.7744 20.1333ZM13.6446 16.4775C11.8545 16.4775 10.3263 15.4143 9.6495 13.885C9.40935 13.3461 9.27837 12.7417 9.27837 12.1081C9.27837 11.8751 9.3002 11.6493 9.33658 11.4236C9.53307 10.171 10.2681 9.08593 11.3014 8.42324C11.9782 7.99358 12.7787 7.7387 13.6446 7.7387C14.2123 7.7387 14.7508 7.84793 15.2456 8.05184C16.8539 8.69997 18.0109 10.2875 18.0109 12.1081C18.0109 14.5331 16.0315 16.4775 13.6446 16.4775Z" fill="black"/>
+</g>
+<defs>
+<clipPath id="clip0_147_841">
+<rect width="24" height="22" fill="white" transform="translate(0 0.5)"/>
+</clipPath>
+</defs>
+</svg>
+          </button> 
+          <script type="rocketlazyloadscript">
+            function toggleBurgerMenu() {
+              const modal = document.getElementById('burger-menu');
+              modal.classList.toggle('hidden');
+
+              const isOpen = !modal.classList.contains('hidden');
+              if(isOpen) {
+                document.body.classList.add('overflow-hidden');
+              } else {
+                document.body.classList.remove('overflow-hidden');
+              }
+
+              return isOpen;
+            }
+          </script>
+          
+          <nav id="desktop_menu_header_wrapper" class="font-title font-light flex-grow text-sm md:text-lg overflow-x-auto uppercase">
+                          <ul id="menu_header" class="menu"><li id="menu-item-18161" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-18161"><a href="https://vsd.fr/actu-people/">People</a></li>
+<li id="menu-item-18163" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-18163"><a href="https://vsd.fr/tele/">Télé</a></li>
+<li id="menu-item-787" class="menu-item menu-item-type-taxonomy menu-item-object-category current-post-ancestor current-menu-parent current-post-parent menu-item-787"><a href="https://vsd.fr/societe/">Société</a></li>
+<li id="menu-item-788" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-788"><a href="https://vsd.fr/culture/">Culture</a></li>
+<li id="menu-item-789" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-789"><a href="https://vsd.fr/loisirs/">Loisirs</a></li>
+<li><a href="https://vsd.fr/tag/vsd/" class="text-primary">Exclus</a></li></ul>                      </nav>
+
+          
+                        <a href="https://www.facebook.com/VSDMag" rel="noopener, nofollow" target="_blank" alt="Logo facebook" title="Suis-nous sur facebook" class="-md:hidden flex-shrink-0 p-1 w-8">
+                  <svg width="100%" height="100%" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Facebook</title><path fill="currentColor" d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>              </a>
+                        <a href="https://twitter.com/VSDMag" rel="noopener, nofollow" target="_blank" alt="Logo x" title="Suis-nous sur x" class="-md:hidden flex-shrink-0 p-1 w-8">
+                  <svg width="100%" height="100%" viewBox="0 0 1200 1227" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill="currentColor" d="M714.163 519.284L1160.89 0H1055.03L667.137 450.887L357.328 0H0L468.492 681.821L0 1226.37H105.866L515.491 750.218L842.672 1226.37H1200L714.137 519.284H714.163ZM569.165 687.828L521.697 619.934L144.011 79.6944H306.615L611.412 515.685L658.88 583.579L1055.08 1150.3H892.476L569.165 687.854V687.828Z" />
+</svg>
+              </a>
+                        <a href="https://www.instagram.com/vsdmag/" rel="noopener, nofollow" target="_blank" alt="Logo instagram" title="Suis-nous sur instagram" class="-md:hidden flex-shrink-0 p-1 w-8">
+                  <svg width="100%" height="100%" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Instagram</title><path fill="currentColor" d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227-.224.562-.479.96-.899 1.382-.419.419-.824.679-1.38.896-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421-.569-.224-.96-.479-1.379-.899-.421-.419-.69-.824-.9-1.38-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06l.045.03zm0 3.678c-3.405 0-6.162 2.76-6.162 6.162 0 3.405 2.76 6.162 6.162 6.162 3.405 0 6.162-2.76 6.162-6.162 0-3.405-2.76-6.162-6.162-6.162zM12 16c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm7.846-10.405c0 .795-.646 1.44-1.44 1.44-.795 0-1.44-.646-1.44-1.44 0-.794.646-1.439 1.44-1.439.793-.001 1.44.645 1.44 1.439z"/></svg>              </a>
+          
+                                    <a
+                href="https://www.heroeskiosk.fr/detail/publication/detail-left-large/693" 
+                aria-label="S'abonner au magazine"
+                class="-md:hidden flex-shrink-0 rounded-full py-1 px-3 bg-black text-white font-title"
+                rel="noopener, nofollow"
+              >
+                S'abonner
+              </a>
+                  </div>
+      </div>
+
+      <!-- Burger menu -->
+      <div id="burger-menu" class="hidden fixed inset-0 overflow-y-auto py-6 bg-black/60 backdrop-blur-2xl z-[2147483647]">
+        <div class="container space-y-6 text-white">
+          <div class="flex items-center justify-between">
+            <a href="/">
+              <img width="300" height="174"
+                alt="Actu people, télé et mode sur Public"
+                src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20300%20174'%3E%3C/svg%3E"
+                class="w-28 h-full block"
+              data-lazy-src="https://vsd.fr/wp-content/themes/youngid/assets/images/logo_vsd.png" ><noscript><img width="300" height="174"
+                alt="Actu people, télé et mode sur Public"
+                src="https://vsd.fr/wp-content/themes/youngid/assets/images/logo_vsd.png"
+                class="w-28 h-full block"
+              ></noscript>
+            </a>
+            <button onclick="toggleBurgerMenu()" class="text-3xl px-2 py-1 hover:text-primary">
+              ⨉
+            </button>
+          </div>
+          
+          <form action="/" method="get" class="w-full">
+            <label class="bg-white flex px-3 py-1 gap-3 md:gap-5 md:px-3 md:py-2 md:text-xl overflow-hidden text-black">
+              <img width="25" height="25" class="w-4 md:w-6" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2025%2025'%3E%3C/svg%3E" data-lazy-src="https://vsd.fr/wp-content/themes/youngid/assets/icons/magnifying_glass.svg" /><noscript><img width="25" height="25" class="w-4 md:w-6" src="https://vsd.fr/wp-content/themes/youngid/assets/icons/magnifying_glass.svg" /></noscript>
+              <input 
+                id="search-modal-input" 
+                type="text" 
+                name="s"
+                required
+                value=""
+                placeholder="Recherche" 
+                class="w-full focus:outline-none bg-transparent"
+              >
+            </label>
+          </form>
+
+          <div class="bg-primary/40 px-3 py-2 text-center">
+            Un scoop ? Une exclu ? Une photo inattendue de célébrités ? Une vidéo ? Envoyez-nous toutes vos infos people à <a href="mailto:redaction@publicpublishing.fr" class="font-bold">redaction@publicpublishing.fr</a> 📬
+          </div>
+
+          <div class="grid md:grid-cols-3 gap-10 font-title text-xl">
+            <div class="space-y-4">
+              <span class="text-4xl">Rubriques</span>
+                              <nav class="menu-menu-burger-rubriques-container"><ul id="menu_burger_categories" class="menu"><li id="menu-item-71464" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-71464"><a href="https://vsd.fr/actu-people/">Actu People</a></li>
+<li id="menu-item-71467" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-71467"><a href="https://vsd.fr/tele/">Télé</a></li>
+<li id="menu-item-71465" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-71465"><a href="https://vsd.fr/loisirs/">Loisirs</a></li>
+<li id="menu-item-71463" class="menu-item menu-item-type-taxonomy menu-item-object-category current-post-ancestor current-menu-parent current-post-parent menu-item-71463"><a href="https://vsd.fr/societe/">Société</a></li>
+<li id="menu-item-71466" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-71466"><a href="https://vsd.fr/culture/">Culture</a></li>
+</ul></nav>                          </div>
+            <div class="space-y-4">
+              <div class="text-4xl">Notre magazine</div>
+                                                                          <a href="https://www.heroeskiosk.fr/detail/publication/detail-left-large/693" aria-label="Magazine de la semaine Public" rel="noopener, nofollow" class="block shrink-0">
+                <picture class="cover object-cover block w-48 shadow-xl hover:shadow-2xl transition-shadow aspect-[3/4]">
+<source type="image/webp" data-lazy-srcset="https://vsd.fr/wp-content/uploads/2025/09/Capture-decran-2025-09-02-a-14.48.53.png.webp"/>
+<img alt="Magazine Public de la semaine" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E" data-lazy-src="https://vsd.fr/wp-content/uploads/2025/09/Capture-decran-2025-09-02-a-14.48.53.png"/><noscript><img alt="Magazine Public de la semaine" src="https://vsd.fr/wp-content/uploads/2025/09/Capture-decran-2025-09-02-a-14.48.53.png"/></noscript>
+</picture>
+
+                </a>
+                          </div>
+            <div class="space-y-4">
+                                                <a
+                    href="https://www.heroeskiosk.fr/detail/publication/detail-left-large/693" 
+                    aria-label="S'abonner au magazine"
+                    class="py-2 px-4 bg-white text-black rounded-full text-lg inline-flex"
+                    rel="noopener, nofollow"
+                  >
+                    S'abonner au mag
+                  </a>
+                            
+                              <a
+                  href="https://news.google.com/publications/CAAqHggKIhhDQklTREFnTWFnZ0tCblp6WkM1bWNpZ0FQAQ"
+                  rel="noopener, nofollow"
+                  target="_blank"
+                  aria-label="Partager sur Google News"
+                  class="py-2 px-4 text-white border-white border rounded-full inline-flex gap-2 text-lg justify-center items-center font-title cursor-pointer transition-colors"
+                >
+                  Suis nous sur Google News
+                  <span class="w-6">
+                    <svg height="100%" width="100%" version="1.1" xmlns="http://www.w3.org/2000/svg" x="0" y="0" viewBox="0 0 6550.8 5359.7" xml:space="preserve">
+  <path fill="#0C9D58" d="M5210.8 3635.7c0 91.2-75.2 165.9-167.1 165.9H1507c-91.9 0-167.1-74.7-167.1-165.9V165.9C1339.9 74.7 1415.1 0 1507 0h3536.8c91.9 0 167.1 74.7 167.1 165.9v3469.8z"/>
+  <polygon opacity=".2" fill="#004D40" points="5210.8,892 3885.3,721.4 5210.8,1077"/>
+  <path opacity=".2" fill="#004D40" d="M3339.3 180.9L1332 1077.2l2218.5-807.5v-2.2c-39-83.6-134-122.6-211.2-86.6z"/>
+  <path opacity=".2" fill="#FFFFFF" d="M5043.8 0H1507c-91.9 0-167.1 74.7-167.1 165.9v37.2c0-91.2 75.2-165.9 167.1-165.9h3536.8c91.9 0 167.1 74.7 167.1 165.9v-37.2C5210.8 74.7 5135.7 0 5043.8 0z"/>
+  <path fill="#EA4335" d="M2198.2 3529.1c-23.9 89.1 23.8 180 106 202l3275.8 881c82.2 22 169-32.9 192.8-122l771.7-2880c23.9-89.1-23.8-180-106-202l-3275.8-881c-82.2-22-169 32.9-192.8 122l-771.7 2880z"/>
+  <polygon opacity=".2" fill="#3E2723" points="5806.4,2638.1 5978.7,3684.8 5806.4,4328.1"/>
+  <polygon opacity=".2" fill="#3E2723" points="3900.8,764.1 4055.2,805.6 4151,1451.6"/>
+  <path opacity=".2" fill="#FFFFFF" d="M6438.6 1408.1l-3275.8-881c-82.2-22-169 32.9-192.8 122l-771.7 2880c-1.3 4.8-1.6 9.7-2.5 14.5l765.9-2858.2c23.9-89.1 110.7-144 192.8-122l3275.8 881c77.7 20.8 123.8 103.3 108.5 187.6l5.9-21.9c23.8-89.1-23.9-180-106.1-202z"/>
+  <path fill="#FFC107" d="M4778.1 3174.4c31.5 86.7-8.1 181.4-88 210.5L1233.4 4643c-80 29.1-171.2-18-202.7-104.7L10.9 1736.5c-31.5-86.7 8.1-181.4 88-210.5L3555.6 267.9c80-29.1 171.2 18 202.7 104.7l1019.8 2801.8z"/>
+  <path opacity=".2" fill="#FFFFFF" d="M24 1771.8c-31.5-86.7 8.1-181.4 88-210.5L3568.7 303.1c79.1-28.8 169 17.1 201.5 102l-11.9-32.6c-31.6-86.7-122.8-133.8-202.7-104.7L98.9 1526c-80 29.1-119.6 123.8-88 210.5l1019.8 2801.8c.3.9.9 1.7 1.3 2.7L24 1771.8z"/>
+  <path fill="#4285F4" d="M5806.4 5192.2c0 92.1-75.4 167.5-167.5 167.5h-4727c-92.1 0-167.5-75.4-167.5-167.5V1619.1c0-92.1 75.4-167.5 167.5-167.5h4727c92.1 0 167.5 75.4 167.5 167.5v3573.1z"/>
+  <path fill="#FFFFFF" d="M4903.8 2866H3489.4v-372.2h1414.4c41.1 0 74.4 33.3 74.4 74.4v223.3c0 41.1-33.3 74.5-74.4 74.5zM4903.8 4280.3H3489.4v-372.2h1414.4c41.1 0 74.4 33.3 74.4 74.4v223.3c0 41.2-33.3 74.5-74.4 74.5zM5127.1 3573.1H3489.4v-372.2h1637.7c41.1 0 74.4 33.3 74.4 74.4v223.3c0 41.2-33.3 74.5-74.4 74.5z"/>
+  <path opacity=".2" fill="#1A237E" d="M5638.9 5322.5h-4727c-92.1 0-167.5-75.4-167.5-167.5v37.2c0 92.1 75.4 167.5 167.5 167.5h4727c92.1 0 167.5-75.4 167.5-167.5V5155c0 92.1-75.4 167.5-167.5 167.5z"/>
+  <path opacity=".2" fill="#FFFFFF" d="M911.9 1488.8h4727c92.1 0 167.5 75.4 167.5 167.5v-37.2c0-92.1-75.4-167.5-167.5-167.5h-4727c-92.1 0-167.5 75.4-167.5 167.5v37.2c0-92.1 75.4-167.5 167.5-167.5z"/>
+  <path fill="#FFFFFF" d="M2223.9 3238.2v335.7h481.7c-39.8 204.5-219.6 352.8-481.7 352.8-292.4 0-529.5-247.3-529.5-539.7s237.1-539.7 529.5-539.7c131.7 0 249.6 45.3 342.7 134v.2l254.9-254.9c-154.8-144.3-356.7-232.8-597.7-232.8-493.3 0-893.3 399.9-893.3 893.3s399.9 893.3 893.3 893.3c515.9 0 855.3-362.7 855.3-873 0-58.5-5.4-114.9-14.1-169.2h-841.1z"/>
+  <g opacity=".2" fill="#1A237E">
+    <path d="M2233.2 3573.9v37.2h472.7c3.5-12.2 6.5-24.6 9-37.2h-481.7z"/>
+    <path d="M2233.2 4280.3c-487.1 0-882.9-389.9-892.8-874.7-.1 6.2-.5 12.4-.5 18.6 0 493.4 399.9 893.3 893.3 893.3 515.9 0 855.3-362.7 855.3-873 0-4.1-.5-7.9-.5-12-11.1 497-347.4 847.8-854.8 847.8zM2575.9 2981.3c-93.1-88.6-211.1-134-342.7-134-292.4 0-529.5 247.3-529.5 539.7 0 6.3.7 12.4.9 18.6 9.9-284.2 242.4-521.1 528.6-521.1 131.7 0 249.6 45.3 342.7 134v.2l273.5-273.5c-6.4-6-13.5-11.3-20.1-17.1L2576 2981.5l-.1-.2z"/>
+  </g>
+  <path opacity=".2" fill="#1A237E" d="M4978.2 2828.7v-37.2c0 41.1-33.3 74.4-74.4 74.4H3489.4v37.2h1414.4c41.1.1 74.4-33.2 74.4-74.4zM4903.8 4280.3H3489.4v37.2h1414.4c41.1 0 74.4-33.3 74.4-74.4v-37.2c0 41.1-33.3 74.4-74.4 74.4zM5127.1 3573.1H3489.4v37.2h1637.7c41.1 0 74.4-33.3 74.4-74.4v-37.2c0 41.1-33.3 74.4-74.4 74.4z"/>
+  <radialGradient id="a" cx="1476.404" cy="434.236" r="6370.563" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#fff" stop-opacity=".1"/>
+    <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+  </radialGradient>
+  <path fill="url(#a)" d="M6438.6 1408.1l-1227.7-330.2v-912c0-91.2-75.2-165.9-167.1-165.9H1507c-91.9 0-167.1 74.7-167.1 165.9v908.4L98.9 1526c-80 29.1-119.6 123.8-88 210.5l733.5 2015.4v1440.3c0 92.1 75.4 167.5 167.5 167.5h4727c92.1 0 167.5-75.4 167.5-167.5v-826.9l738.3-2755.2c23.8-89.1-23.9-180-106.1-202z"/>
+</svg>
+                  </span>
+                </a>
+              
+              
+              <div class="grid grid-cols-8">
+                                  <a href="https://www.facebook.com/VSDMag" rel="noopener, nofollow" target="_blank" alt="Logo facebook" title="Suis-nous sur facebook" class="block p-2 transition-colors hover:text-primary">
+                    <svg width="100%" height="100%" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Facebook</title><path fill="currentColor" d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>                  </a>
+                                  <a href="https://www.instagram.com/vsdmag/" rel="noopener, nofollow" target="_blank" alt="Logo instagram" title="Suis-nous sur instagram" class="block p-2 transition-colors hover:text-primary">
+                    <svg width="100%" height="100%" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Instagram</title><path fill="currentColor" d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227-.224.562-.479.96-.899 1.382-.419.419-.824.679-1.38.896-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421-.569-.224-.96-.479-1.379-.899-.421-.419-.69-.824-.9-1.38-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06l.045.03zm0 3.678c-3.405 0-6.162 2.76-6.162 6.162 0 3.405 2.76 6.162 6.162 6.162 3.405 0 6.162-2.76 6.162-6.162 0-3.405-2.76-6.162-6.162-6.162zM12 16c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm7.846-10.405c0 .795-.646 1.44-1.44 1.44-.795 0-1.44-.646-1.44-1.44 0-.794.646-1.439 1.44-1.439.793-.001 1.44.645 1.44 1.439z"/></svg>                  </a>
+                                  <a href="https://twitter.com/VSDMag" rel="noopener, nofollow" target="_blank" alt="Logo x" title="Suis-nous sur x" class="block p-2 transition-colors hover:text-primary">
+                    <svg width="100%" height="100%" viewBox="0 0 1200 1227" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill="currentColor" d="M714.163 519.284L1160.89 0H1055.03L667.137 450.887L357.328 0H0L468.492 681.821L0 1226.37H105.866L515.491 750.218L842.672 1226.37H1200L714.137 519.284H714.163ZM569.165 687.828L521.697 619.934L144.011 79.6944H306.615L611.412 515.685L658.88 583.579L1055.08 1150.3H892.476L569.165 687.854V687.828Z" />
+</svg>
+                  </a>
+                              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="pt-20 pb-20 flex-grow content-start grid gap-4 md:gap-6">
+<div id="core-content" class="container flex gap-4">
+  <!-- Sidebar -->
+  <aside style="width:338px;" class="flex-shrink-0 hidden lg:grid gap-6 content-start">
+    
+  <div 
+    id="mpu_top"
+    class="ad-placeholder not-prose -md:hidden md:!h-[600px] "
+  >
+  </div>
+
+    <div class="space-y-3 px-4 py-3 bg-gradient-to-br from-black/40  via-primary/60  to-black/40">
+      <div class="font-title text-xl">Articles du moment</div>
+      <div class="group relative grid cursor-pointer  ">
+            <picture class="cover flex-shrink-0 object-cover w-full aspect-video max-h-54 pointer-events-none overflow-hidden wp-post-image" decoding="async" fetchpriority="high">
+<source type="image/webp" data-lazy-srcset="https://vsd.fr/wp-content/uploads/2025/09/STAR_213183_035-1024x682.jpg.webp 1024w, https://vsd.fr/wp-content/uploads/2025/09/STAR_213183_035-300x200.jpg.webp 300w, https://vsd.fr/wp-content/uploads/2025/09/STAR_213183_035-768x511.jpg.webp 768w, https://vsd.fr/wp-content/uploads/2025/09/STAR_213183_035-1536x1022.jpg.webp 1536w, https://vsd.fr/wp-content/uploads/2025/09/STAR_213183_035-2048x1363.jpg.webp 2048w" sizes="(max-width: 768px) 100vw, 375px"/>
+<img width="1024" height="682" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201024%20682'%3E%3C/svg%3E" alt="Karine Ferri : la rupture" data-lazy-sizes="(max-width: 768px) 100vw, 375px" decoding="async" fetchpriority="high" data-lazy-srcset="https://vsd.fr/wp-content/uploads/2025/09/STAR_213183_035-1024x682.jpg 1024w, https://vsd.fr/wp-content/uploads/2025/09/STAR_213183_035-300x200.jpg 300w, https://vsd.fr/wp-content/uploads/2025/09/STAR_213183_035-768x511.jpg 768w, https://vsd.fr/wp-content/uploads/2025/09/STAR_213183_035-1536x1022.jpg 1536w, https://vsd.fr/wp-content/uploads/2025/09/STAR_213183_035-2048x1363.jpg 2048w" data-lazy-src="https://vsd.fr/wp-content/uploads/2025/09/STAR_213183_035-1024x682.jpg"/><noscript><img width="1024" height="682" src="https://vsd.fr/wp-content/uploads/2025/09/STAR_213183_035-1024x682.jpg" alt="Karine Ferri : la rupture" sizes="(max-width: 768px) 100vw, 375px" decoding="async" fetchpriority="high" srcset="https://vsd.fr/wp-content/uploads/2025/09/STAR_213183_035-1024x682.jpg 1024w, https://vsd.fr/wp-content/uploads/2025/09/STAR_213183_035-300x200.jpg 300w, https://vsd.fr/wp-content/uploads/2025/09/STAR_213183_035-768x511.jpg 768w, https://vsd.fr/wp-content/uploads/2025/09/STAR_213183_035-1536x1022.jpg 1536w, https://vsd.fr/wp-content/uploads/2025/09/STAR_213183_035-2048x1363.jpg 2048w"/></noscript>
+</picture>
+        <a href="https://vsd.fr/88521-karine-ferri-la-rupture/" class="block after:content-[''] after:z-[5] after:absolute after:inset-0">
+        <div  class="font-title font-bold text-xl group-hover:text-primary transition-colors duration-300 mt-2 ">
+            Karine Ferri : la rupture        </div >
+    </a>
+        </div><div class="group relative grid cursor-pointer  ">
+            <picture class="cover flex-shrink-0 object-cover w-full aspect-video max-h-54 pointer-events-none overflow-hidden wp-post-image" decoding="async">
+<source type="image/webp" data-lazy-srcset="https://vsd.fr/wp-content/uploads/2025/09/des-fachos-eric-dupond-moretti-et-pascal-praud-la-guerre-est-declaree-1024x683.jpg.webp 1024w, https://vsd.fr/wp-content/uploads/2025/09/des-fachos-eric-dupond-moretti-et-pascal-praud-la-guerre-est-declaree-300x200.jpg.webp 300w, https://vsd.fr/wp-content/uploads/2025/09/des-fachos-eric-dupond-moretti-et-pascal-praud-la-guerre-est-declaree-768x512.jpg.webp 768w, https://vsd.fr/wp-content/uploads/2025/09/des-fachos-eric-dupond-moretti-et-pascal-praud-la-guerre-est-declaree-1536x1024.jpg.webp 1536w, https://vsd.fr/wp-content/uploads/2025/09/des-fachos-eric-dupond-moretti-et-pascal-praud-la-guerre-est-declaree-2048x1365.jpg.webp 2048w" sizes="(max-width: 768px) 100vw, 375px"/>
+<img width="1024" height="683" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201024%20683'%3E%3C/svg%3E" alt="&quot;Des fachos&quot;, Éric Dupond-Moretti et Pascal Praud, la guerre est déclarée" data-lazy-sizes="(max-width: 768px) 100vw, 375px" decoding="async" data-lazy-srcset="https://vsd.fr/wp-content/uploads/2025/09/des-fachos-eric-dupond-moretti-et-pascal-praud-la-guerre-est-declaree-1024x683.jpg 1024w, https://vsd.fr/wp-content/uploads/2025/09/des-fachos-eric-dupond-moretti-et-pascal-praud-la-guerre-est-declaree-300x200.jpg 300w, https://vsd.fr/wp-content/uploads/2025/09/des-fachos-eric-dupond-moretti-et-pascal-praud-la-guerre-est-declaree-768x512.jpg 768w, https://vsd.fr/wp-content/uploads/2025/09/des-fachos-eric-dupond-moretti-et-pascal-praud-la-guerre-est-declaree-1536x1024.jpg 1536w, https://vsd.fr/wp-content/uploads/2025/09/des-fachos-eric-dupond-moretti-et-pascal-praud-la-guerre-est-declaree-2048x1365.jpg 2048w" data-lazy-src="https://vsd.fr/wp-content/uploads/2025/09/des-fachos-eric-dupond-moretti-et-pascal-praud-la-guerre-est-declaree-1024x683.jpg"/><noscript><img width="1024" height="683" src="https://vsd.fr/wp-content/uploads/2025/09/des-fachos-eric-dupond-moretti-et-pascal-praud-la-guerre-est-declaree-1024x683.jpg" alt="&quot;Des fachos&quot;, Éric Dupond-Moretti et Pascal Praud, la guerre est déclarée" sizes="(max-width: 768px) 100vw, 375px" decoding="async" srcset="https://vsd.fr/wp-content/uploads/2025/09/des-fachos-eric-dupond-moretti-et-pascal-praud-la-guerre-est-declaree-1024x683.jpg 1024w, https://vsd.fr/wp-content/uploads/2025/09/des-fachos-eric-dupond-moretti-et-pascal-praud-la-guerre-est-declaree-300x200.jpg 300w, https://vsd.fr/wp-content/uploads/2025/09/des-fachos-eric-dupond-moretti-et-pascal-praud-la-guerre-est-declaree-768x512.jpg 768w, https://vsd.fr/wp-content/uploads/2025/09/des-fachos-eric-dupond-moretti-et-pascal-praud-la-guerre-est-declaree-1536x1024.jpg 1536w, https://vsd.fr/wp-content/uploads/2025/09/des-fachos-eric-dupond-moretti-et-pascal-praud-la-guerre-est-declaree-2048x1365.jpg 2048w"/></noscript>
+</picture>
+        <a href="https://vsd.fr/88492-des-fachos-eric-dupond-moretti-et-pascal-praud-la-guerre-est-declaree/" class="block after:content-[''] after:z-[5] after:absolute after:inset-0">
+        <div  class="font-title font-bold text-xl group-hover:text-primary transition-colors duration-300 mt-2 ">
+            "Des fachos", Éric Dupond-Moretti et Pascal Praud, la guerre est déclarée        </div >
+    </a>
+        </div><div class="group relative grid cursor-pointer  ">
+            <picture class="cover flex-shrink-0 object-cover w-full aspect-video max-h-54 pointer-events-none overflow-hidden wp-post-image" decoding="async">
+<source type="image/webp" data-lazy-srcset="https://vsd.fr/wp-content/uploads/2025/09/kylian-mbappe-affole-les-compteurs-et-depasse-zinedine-zidane-1024x683.jpg.webp 1024w, https://vsd.fr/wp-content/uploads/2025/09/kylian-mbappe-affole-les-compteurs-et-depasse-zinedine-zidane-300x200.jpg.webp 300w, https://vsd.fr/wp-content/uploads/2025/09/kylian-mbappe-affole-les-compteurs-et-depasse-zinedine-zidane-768x512.jpg.webp 768w, https://vsd.fr/wp-content/uploads/2025/09/kylian-mbappe-affole-les-compteurs-et-depasse-zinedine-zidane-1536x1025.jpg.webp 1536w, https://vsd.fr/wp-content/uploads/2025/09/kylian-mbappe-affole-les-compteurs-et-depasse-zinedine-zidane-2048x1366.jpg.webp 2048w" sizes="(max-width: 768px) 100vw, 375px"/>
+<img width="1024" height="683" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201024%20683'%3E%3C/svg%3E" alt="Kylian Mbappé affole les compteurs et dépasse Zidane" data-lazy-sizes="(max-width: 768px) 100vw, 375px" decoding="async" data-lazy-srcset="https://vsd.fr/wp-content/uploads/2025/09/kylian-mbappe-affole-les-compteurs-et-depasse-zinedine-zidane-1024x683.jpg 1024w, https://vsd.fr/wp-content/uploads/2025/09/kylian-mbappe-affole-les-compteurs-et-depasse-zinedine-zidane-300x200.jpg 300w, https://vsd.fr/wp-content/uploads/2025/09/kylian-mbappe-affole-les-compteurs-et-depasse-zinedine-zidane-768x512.jpg 768w, https://vsd.fr/wp-content/uploads/2025/09/kylian-mbappe-affole-les-compteurs-et-depasse-zinedine-zidane-1536x1025.jpg 1536w, https://vsd.fr/wp-content/uploads/2025/09/kylian-mbappe-affole-les-compteurs-et-depasse-zinedine-zidane-2048x1366.jpg 2048w" data-lazy-src="https://vsd.fr/wp-content/uploads/2025/09/kylian-mbappe-affole-les-compteurs-et-depasse-zinedine-zidane-1024x683.jpg"/><noscript><img width="1024" height="683" src="https://vsd.fr/wp-content/uploads/2025/09/kylian-mbappe-affole-les-compteurs-et-depasse-zinedine-zidane-1024x683.jpg" alt="Kylian Mbappé affole les compteurs et dépasse Zidane" sizes="(max-width: 768px) 100vw, 375px" decoding="async" srcset="https://vsd.fr/wp-content/uploads/2025/09/kylian-mbappe-affole-les-compteurs-et-depasse-zinedine-zidane-1024x683.jpg 1024w, https://vsd.fr/wp-content/uploads/2025/09/kylian-mbappe-affole-les-compteurs-et-depasse-zinedine-zidane-300x200.jpg 300w, https://vsd.fr/wp-content/uploads/2025/09/kylian-mbappe-affole-les-compteurs-et-depasse-zinedine-zidane-768x512.jpg 768w, https://vsd.fr/wp-content/uploads/2025/09/kylian-mbappe-affole-les-compteurs-et-depasse-zinedine-zidane-1536x1025.jpg 1536w, https://vsd.fr/wp-content/uploads/2025/09/kylian-mbappe-affole-les-compteurs-et-depasse-zinedine-zidane-2048x1366.jpg 2048w"/></noscript>
+</picture>
+        <a href="https://vsd.fr/88502-kylian-mbappe-affole-les-compteurs-et-depasse-zidane/" class="block after:content-[''] after:z-[5] after:absolute after:inset-0">
+        <div  class="font-title font-bold text-xl group-hover:text-primary transition-colors duration-300 mt-2 ">
+            Kylian Mbappé affole les compteurs et dépasse Zidane        </div >
+    </a>
+        </div><div class="group relative grid cursor-pointer  ">
+            <picture class="cover flex-shrink-0 object-cover w-full aspect-video max-h-54 pointer-events-none overflow-hidden wp-post-image" decoding="async">
+<source type="image/webp" data-lazy-srcset="https://vsd.fr/wp-content/uploads/2025/09/exclusif-vsd-christophe-le-gagnant-de-la-premiere-saison-de-loft-story-de-retour-a-la-tele-realite-1-1024x713.jpg.webp 1024w, https://vsd.fr/wp-content/uploads/2025/09/exclusif-vsd-christophe-le-gagnant-de-la-premiere-saison-de-loft-story-de-retour-a-la-tele-realite-1-300x209.jpg.webp 300w, https://vsd.fr/wp-content/uploads/2025/09/exclusif-vsd-christophe-le-gagnant-de-la-premiere-saison-de-loft-story-de-retour-a-la-tele-realite-1-768x535.jpg.webp 768w, https://vsd.fr/wp-content/uploads/2025/09/exclusif-vsd-christophe-le-gagnant-de-la-premiere-saison-de-loft-story-de-retour-a-la-tele-realite-1-1536x1070.jpg.webp 1536w, https://vsd.fr/wp-content/uploads/2025/09/exclusif-vsd-christophe-le-gagnant-de-la-premiere-saison-de-loft-story-de-retour-a-la-tele-realite-1.jpg.webp 1910w" sizes="(max-width: 768px) 100vw, 375px"/>
+<img width="1024" height="713" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201024%20713'%3E%3C/svg%3E" alt="Exclusif VSD - Christophe, le gagnant de la première saison de &quot;Loft Story&quot; de retour à la télé-réalité" data-lazy-sizes="(max-width: 768px) 100vw, 375px" decoding="async" data-lazy-srcset="https://vsd.fr/wp-content/uploads/2025/09/exclusif-vsd-christophe-le-gagnant-de-la-premiere-saison-de-loft-story-de-retour-a-la-tele-realite-1-1024x713.jpg 1024w, https://vsd.fr/wp-content/uploads/2025/09/exclusif-vsd-christophe-le-gagnant-de-la-premiere-saison-de-loft-story-de-retour-a-la-tele-realite-1-300x209.jpg 300w, https://vsd.fr/wp-content/uploads/2025/09/exclusif-vsd-christophe-le-gagnant-de-la-premiere-saison-de-loft-story-de-retour-a-la-tele-realite-1-768x535.jpg 768w, https://vsd.fr/wp-content/uploads/2025/09/exclusif-vsd-christophe-le-gagnant-de-la-premiere-saison-de-loft-story-de-retour-a-la-tele-realite-1-1536x1070.jpg 1536w, https://vsd.fr/wp-content/uploads/2025/09/exclusif-vsd-christophe-le-gagnant-de-la-premiere-saison-de-loft-story-de-retour-a-la-tele-realite-1.jpg 1910w" data-lazy-src="https://vsd.fr/wp-content/uploads/2025/09/exclusif-vsd-christophe-le-gagnant-de-la-premiere-saison-de-loft-story-de-retour-a-la-tele-realite-1-1024x713.jpg"/><noscript><img width="1024" height="713" src="https://vsd.fr/wp-content/uploads/2025/09/exclusif-vsd-christophe-le-gagnant-de-la-premiere-saison-de-loft-story-de-retour-a-la-tele-realite-1-1024x713.jpg" alt="Exclusif VSD - Christophe, le gagnant de la première saison de &quot;Loft Story&quot; de retour à la télé-réalité" sizes="(max-width: 768px) 100vw, 375px" decoding="async" srcset="https://vsd.fr/wp-content/uploads/2025/09/exclusif-vsd-christophe-le-gagnant-de-la-premiere-saison-de-loft-story-de-retour-a-la-tele-realite-1-1024x713.jpg 1024w, https://vsd.fr/wp-content/uploads/2025/09/exclusif-vsd-christophe-le-gagnant-de-la-premiere-saison-de-loft-story-de-retour-a-la-tele-realite-1-300x209.jpg 300w, https://vsd.fr/wp-content/uploads/2025/09/exclusif-vsd-christophe-le-gagnant-de-la-premiere-saison-de-loft-story-de-retour-a-la-tele-realite-1-768x535.jpg 768w, https://vsd.fr/wp-content/uploads/2025/09/exclusif-vsd-christophe-le-gagnant-de-la-premiere-saison-de-loft-story-de-retour-a-la-tele-realite-1-1536x1070.jpg 1536w, https://vsd.fr/wp-content/uploads/2025/09/exclusif-vsd-christophe-le-gagnant-de-la-premiere-saison-de-loft-story-de-retour-a-la-tele-realite-1.jpg 1910w"/></noscript>
+</picture>
+        <a href="https://vsd.fr/88053-exclusif-vsd-christophe-le-gagnant-de-la-premiere-saison-de-loft-story-de-retour-a-la-tele-realite/" class="block after:content-[''] after:z-[5] after:absolute after:inset-0">
+        <div  class="font-title font-bold text-xl group-hover:text-primary transition-colors duration-300 mt-2 ">
+            Exclusif VSD - Christophe, le gagnant de la première saison de "Loft Story" de retour à la télé-réalité        </div >
+    </a>
+        </div><div class="group relative grid cursor-pointer  ">
+            <picture class="cover flex-shrink-0 object-cover w-full aspect-video max-h-54 pointer-events-none overflow-hidden wp-post-image" decoding="async">
+<source type="image/webp" data-lazy-srcset="https://vsd.fr/wp-content/uploads/2025/09/alexandra-rosenfeld-determinee-au-sujet-de-son-ex-jean-imbert-1024x766.jpg.webp 1024w, https://vsd.fr/wp-content/uploads/2025/09/alexandra-rosenfeld-determinee-au-sujet-de-son-ex-jean-imbert-300x224.jpg.webp 300w, https://vsd.fr/wp-content/uploads/2025/09/alexandra-rosenfeld-determinee-au-sujet-de-son-ex-jean-imbert-768x574.jpg.webp 768w, https://vsd.fr/wp-content/uploads/2025/09/alexandra-rosenfeld-determinee-au-sujet-de-son-ex-jean-imbert-1536x1149.jpg.webp 1536w, https://vsd.fr/wp-content/uploads/2025/09/alexandra-rosenfeld-determinee-au-sujet-de-son-ex-jean-imbert-2048x1532.jpg.webp 2048w" sizes="(max-width: 768px) 100vw, 375px"/>
+<img width="1024" height="766" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201024%20766'%3E%3C/svg%3E" alt="Alexandra Rosenfeld déterminée au sujet de son ex, Jean Imbert" data-lazy-sizes="(max-width: 768px) 100vw, 375px" decoding="async" data-lazy-srcset="https://vsd.fr/wp-content/uploads/2025/09/alexandra-rosenfeld-determinee-au-sujet-de-son-ex-jean-imbert-1024x766.jpg 1024w, https://vsd.fr/wp-content/uploads/2025/09/alexandra-rosenfeld-determinee-au-sujet-de-son-ex-jean-imbert-300x224.jpg 300w, https://vsd.fr/wp-content/uploads/2025/09/alexandra-rosenfeld-determinee-au-sujet-de-son-ex-jean-imbert-768x574.jpg 768w, https://vsd.fr/wp-content/uploads/2025/09/alexandra-rosenfeld-determinee-au-sujet-de-son-ex-jean-imbert-1536x1149.jpg 1536w, https://vsd.fr/wp-content/uploads/2025/09/alexandra-rosenfeld-determinee-au-sujet-de-son-ex-jean-imbert-2048x1532.jpg 2048w" data-lazy-src="https://vsd.fr/wp-content/uploads/2025/09/alexandra-rosenfeld-determinee-au-sujet-de-son-ex-jean-imbert-1024x766.jpg"/><noscript><img width="1024" height="766" src="https://vsd.fr/wp-content/uploads/2025/09/alexandra-rosenfeld-determinee-au-sujet-de-son-ex-jean-imbert-1024x766.jpg" alt="Alexandra Rosenfeld déterminée au sujet de son ex, Jean Imbert" sizes="(max-width: 768px) 100vw, 375px" decoding="async" srcset="https://vsd.fr/wp-content/uploads/2025/09/alexandra-rosenfeld-determinee-au-sujet-de-son-ex-jean-imbert-1024x766.jpg 1024w, https://vsd.fr/wp-content/uploads/2025/09/alexandra-rosenfeld-determinee-au-sujet-de-son-ex-jean-imbert-300x224.jpg 300w, https://vsd.fr/wp-content/uploads/2025/09/alexandra-rosenfeld-determinee-au-sujet-de-son-ex-jean-imbert-768x574.jpg 768w, https://vsd.fr/wp-content/uploads/2025/09/alexandra-rosenfeld-determinee-au-sujet-de-son-ex-jean-imbert-1536x1149.jpg 1536w, https://vsd.fr/wp-content/uploads/2025/09/alexandra-rosenfeld-determinee-au-sujet-de-son-ex-jean-imbert-2048x1532.jpg 2048w"/></noscript>
+</picture>
+        <a href="https://vsd.fr/88029-alexandra-rosenfeld-determinee-au-sujet-de-son-ex-jean-imbert/" class="block after:content-[''] after:z-[5] after:absolute after:inset-0">
+        <div  class="font-title font-bold text-xl group-hover:text-primary transition-colors duration-300 mt-2 ">
+            Alexandra Rosenfeld déterminée au sujet de son ex, Jean Imbert        </div >
+    </a>
+        </div>    </div>
+
+    <div class="sticky-header space-y-6">
+      
+  <div 
+    id="mpu_middle"
+    class="ad-placeholder not-prose -md:hidden md:!h-[600px] "
+  >
+  </div>
+
+      <div class="bg-gradient-to-br from-gray-300 via-black to-primary-800 -md:hidden space-y-3 bg-black px-4 py-3 w-full font-title">
+                <span class="text-xl text-white">Partage cet article partout</span>
+        <div class="flex gap-3 mt-2">
+                  <a
+            href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fvsd.fr%2F19745-roberto-alagna%2F"
+            rel="noopener, nofollow"
+            target="_blank"
+            aria-label="Partager sur Facebook"
+            class="p-2 w-full bg-white flex gap-2 justify-center items-center font-title cursor-pointer transition-colors"
+          >
+            <span class="w-5">
+              <svg width="100%" height="100%" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Facebook</title><path fill="currentColor" d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>            </span>
+          </a>
+                  <a
+            href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fvsd.fr%2F19745-roberto-alagna%2F&text=Roberto+Alagna"
+            rel="noopener, nofollow"
+            target="_blank"
+            aria-label="Partager sur X"
+            class="p-2 w-full bg-white flex gap-2 justify-center items-center font-title cursor-pointer transition-colors"
+          >
+            <span class="w-5">
+              <svg width="100%" height="100%" viewBox="0 0 1200 1227" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill="currentColor" d="M714.163 519.284L1160.89 0H1055.03L667.137 450.887L357.328 0H0L468.492 681.821L0 1226.37H105.866L515.491 750.218L842.672 1226.37H1200L714.137 519.284H714.163ZM569.165 687.828L521.697 619.934L144.011 79.6944H306.615L611.412 515.685L658.88 583.579L1055.08 1150.3H892.476L569.165 687.854V687.828Z" />
+</svg>
+            </span>
+          </a>
+                  <a
+            href="//pinterest.com/pin/create/link/?url=https%3A%2F%2Fvsd.fr%2F19745-roberto-alagna%2F&description=Roberto+Alagna&media=https%3A%2F%2Fvsd.fr%2Fwp-content%2Fuploads%2F2023%2F06%2F1309_1_f50d2dafea1e0ef7d0303fdb34186016.jpg"
+            rel="noopener, nofollow"
+            target="_blank"
+            aria-label="Partager sur Pinterest"
+            class="p-2 w-full bg-white flex gap-2 justify-center items-center font-title cursor-pointer transition-colors"
+          >
+            <span class="w-5">
+              <svg width="100%" height="100%" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Pinterest</title><path fill="currentColor" d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.607 0 11.985-5.365 11.985-11.987C23.97 5.39 18.592.026 11.985.026L12.017 0z"/></svg>            </span>
+          </a>
+                  <a
+            href="https://web.whatsapp.com/send?text=Roberto+Alagna+-+https%3A%2F%2Fvsd.fr%2F19745-roberto-alagna%2F"
+            rel="noopener, nofollow"
+            target="_blank"
+            aria-label="Partager sur Whatsapp"
+            class="p-2 w-full bg-white flex gap-2 justify-center items-center font-title cursor-pointer transition-colors"
+          >
+            <span class="w-5">
+              <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>            </span>
+          </a>
+                </div>
+
+        <button
+          rel="noopener, nofollow"
+          target="_self"
+          aria-label="Partager sur Whatsapp"
+          class="py-2 px-4  w-full bg-white flex gap-2 justify-center items-center font-bold cursor-pointer transition-colors"
+          onclick="navigator.clipboard.writeText(window.location.href); this.innerHTML = 'Lien copié'; setTimeout(() => this.innerHTML = 'Copie le lien', 2000);"
+        >
+          Copier le lien
+          <span class="w-5">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--!Font Awesome Free 6.5.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.--><path fill="currentColor" d="M579.8 267.7c56.5-56.5 56.5-148 0-204.5c-50-50-128.8-56.5-186.3-15.4l-1.6 1.1c-14.4 10.3-17.7 30.3-7.4 44.6s30.3 17.7 44.6 7.4l1.6-1.1c32.1-22.9 76-19.3 103.8 8.6c31.5 31.5 31.5 82.5 0 114L422.3 334.8c-31.5 31.5-82.5 31.5-114 0c-27.9-27.9-31.5-71.8-8.6-103.8l1.1-1.6c10.3-14.4 6.9-34.4-7.4-44.6s-34.4-6.9-44.6 7.4l-1.1 1.6C206.5 251.2 213 330 263 380c56.5 56.5 148 56.5 204.5 0L579.8 267.7zM60.2 244.3c-56.5 56.5-56.5 148 0 204.5c50 50 128.8 56.5 186.3 15.4l1.6-1.1c14.4-10.3 17.7-30.3 7.4-44.6s-30.3-17.7-44.6-7.4l-1.6 1.1c-32.1 22.9-76 19.3-103.8-8.6C74 372 74 321 105.5 289.5L217.7 177.2c31.5-31.5 82.5-31.5 114 0c27.9 27.9 31.5 71.8 8.6 103.9l-1.1 1.6c-10.3 14.4-6.9 34.4 7.4 44.6s34.4 6.9 44.6-7.4l1.1-1.6C433.5 260.8 427 182 377 132c-56.5-56.5-148-56.5-204.5 0L60.2 244.3z"/></svg>          </span>
+        </button>
+
+                  <a
+            href="https://news.google.com/publications/CAAqHggKIhhDQklTREFnTWFnZ0tCblp6WkM1bWNpZ0FQAQ"
+            rel="noopener, nofollow"
+            target="_blank"
+            aria-label="Partager sur Google News"
+            class="py-2 px-4 bg-white flex gap-2 justify-center items-center font-bold cursor-pointer transition-colors"
+          >
+            Suis nous sur Google News
+            <span class="w-5">
+              <svg height="100%" width="100%" version="1.1" xmlns="http://www.w3.org/2000/svg" x="0" y="0" viewBox="0 0 6550.8 5359.7" xml:space="preserve">
+  <path fill="#0C9D58" d="M5210.8 3635.7c0 91.2-75.2 165.9-167.1 165.9H1507c-91.9 0-167.1-74.7-167.1-165.9V165.9C1339.9 74.7 1415.1 0 1507 0h3536.8c91.9 0 167.1 74.7 167.1 165.9v3469.8z"/>
+  <polygon opacity=".2" fill="#004D40" points="5210.8,892 3885.3,721.4 5210.8,1077"/>
+  <path opacity=".2" fill="#004D40" d="M3339.3 180.9L1332 1077.2l2218.5-807.5v-2.2c-39-83.6-134-122.6-211.2-86.6z"/>
+  <path opacity=".2" fill="#FFFFFF" d="M5043.8 0H1507c-91.9 0-167.1 74.7-167.1 165.9v37.2c0-91.2 75.2-165.9 167.1-165.9h3536.8c91.9 0 167.1 74.7 167.1 165.9v-37.2C5210.8 74.7 5135.7 0 5043.8 0z"/>
+  <path fill="#EA4335" d="M2198.2 3529.1c-23.9 89.1 23.8 180 106 202l3275.8 881c82.2 22 169-32.9 192.8-122l771.7-2880c23.9-89.1-23.8-180-106-202l-3275.8-881c-82.2-22-169 32.9-192.8 122l-771.7 2880z"/>
+  <polygon opacity=".2" fill="#3E2723" points="5806.4,2638.1 5978.7,3684.8 5806.4,4328.1"/>
+  <polygon opacity=".2" fill="#3E2723" points="3900.8,764.1 4055.2,805.6 4151,1451.6"/>
+  <path opacity=".2" fill="#FFFFFF" d="M6438.6 1408.1l-3275.8-881c-82.2-22-169 32.9-192.8 122l-771.7 2880c-1.3 4.8-1.6 9.7-2.5 14.5l765.9-2858.2c23.9-89.1 110.7-144 192.8-122l3275.8 881c77.7 20.8 123.8 103.3 108.5 187.6l5.9-21.9c23.8-89.1-23.9-180-106.1-202z"/>
+  <path fill="#FFC107" d="M4778.1 3174.4c31.5 86.7-8.1 181.4-88 210.5L1233.4 4643c-80 29.1-171.2-18-202.7-104.7L10.9 1736.5c-31.5-86.7 8.1-181.4 88-210.5L3555.6 267.9c80-29.1 171.2 18 202.7 104.7l1019.8 2801.8z"/>
+  <path opacity=".2" fill="#FFFFFF" d="M24 1771.8c-31.5-86.7 8.1-181.4 88-210.5L3568.7 303.1c79.1-28.8 169 17.1 201.5 102l-11.9-32.6c-31.6-86.7-122.8-133.8-202.7-104.7L98.9 1526c-80 29.1-119.6 123.8-88 210.5l1019.8 2801.8c.3.9.9 1.7 1.3 2.7L24 1771.8z"/>
+  <path fill="#4285F4" d="M5806.4 5192.2c0 92.1-75.4 167.5-167.5 167.5h-4727c-92.1 0-167.5-75.4-167.5-167.5V1619.1c0-92.1 75.4-167.5 167.5-167.5h4727c92.1 0 167.5 75.4 167.5 167.5v3573.1z"/>
+  <path fill="#FFFFFF" d="M4903.8 2866H3489.4v-372.2h1414.4c41.1 0 74.4 33.3 74.4 74.4v223.3c0 41.1-33.3 74.5-74.4 74.5zM4903.8 4280.3H3489.4v-372.2h1414.4c41.1 0 74.4 33.3 74.4 74.4v223.3c0 41.2-33.3 74.5-74.4 74.5zM5127.1 3573.1H3489.4v-372.2h1637.7c41.1 0 74.4 33.3 74.4 74.4v223.3c0 41.2-33.3 74.5-74.4 74.5z"/>
+  <path opacity=".2" fill="#1A237E" d="M5638.9 5322.5h-4727c-92.1 0-167.5-75.4-167.5-167.5v37.2c0 92.1 75.4 167.5 167.5 167.5h4727c92.1 0 167.5-75.4 167.5-167.5V5155c0 92.1-75.4 167.5-167.5 167.5z"/>
+  <path opacity=".2" fill="#FFFFFF" d="M911.9 1488.8h4727c92.1 0 167.5 75.4 167.5 167.5v-37.2c0-92.1-75.4-167.5-167.5-167.5h-4727c-92.1 0-167.5 75.4-167.5 167.5v37.2c0-92.1 75.4-167.5 167.5-167.5z"/>
+  <path fill="#FFFFFF" d="M2223.9 3238.2v335.7h481.7c-39.8 204.5-219.6 352.8-481.7 352.8-292.4 0-529.5-247.3-529.5-539.7s237.1-539.7 529.5-539.7c131.7 0 249.6 45.3 342.7 134v.2l254.9-254.9c-154.8-144.3-356.7-232.8-597.7-232.8-493.3 0-893.3 399.9-893.3 893.3s399.9 893.3 893.3 893.3c515.9 0 855.3-362.7 855.3-873 0-58.5-5.4-114.9-14.1-169.2h-841.1z"/>
+  <g opacity=".2" fill="#1A237E">
+    <path d="M2233.2 3573.9v37.2h472.7c3.5-12.2 6.5-24.6 9-37.2h-481.7z"/>
+    <path d="M2233.2 4280.3c-487.1 0-882.9-389.9-892.8-874.7-.1 6.2-.5 12.4-.5 18.6 0 493.4 399.9 893.3 893.3 893.3 515.9 0 855.3-362.7 855.3-873 0-4.1-.5-7.9-.5-12-11.1 497-347.4 847.8-854.8 847.8zM2575.9 2981.3c-93.1-88.6-211.1-134-342.7-134-292.4 0-529.5 247.3-529.5 539.7 0 6.3.7 12.4.9 18.6 9.9-284.2 242.4-521.1 528.6-521.1 131.7 0 249.6 45.3 342.7 134v.2l273.5-273.5c-6.4-6-13.5-11.3-20.1-17.1L2576 2981.5l-.1-.2z"/>
+  </g>
+  <path opacity=".2" fill="#1A237E" d="M4978.2 2828.7v-37.2c0 41.1-33.3 74.4-74.4 74.4H3489.4v37.2h1414.4c41.1.1 74.4-33.2 74.4-74.4zM4903.8 4280.3H3489.4v37.2h1414.4c41.1 0 74.4-33.3 74.4-74.4v-37.2c0 41.1-33.3 74.4-74.4 74.4zM5127.1 3573.1H3489.4v37.2h1637.7c41.1 0 74.4-33.3 74.4-74.4v-37.2c0 41.1-33.3 74.4-74.4 74.4z"/>
+  <radialGradient id="a" cx="1476.404" cy="434.236" r="6370.563" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#fff" stop-opacity=".1"/>
+    <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+  </radialGradient>
+  <path fill="url(#a)" d="M6438.6 1408.1l-1227.7-330.2v-912c0-91.2-75.2-165.9-167.1-165.9H1507c-91.9 0-167.1 74.7-167.1 165.9v908.4L98.9 1526c-80 29.1-119.6 123.8-88 210.5l733.5 2015.4v1440.3c0 92.1 75.4 167.5 167.5 167.5h4727c92.1 0 167.5-75.4 167.5-167.5v-826.9l738.3-2755.2c23.8-89.1-23.9-180-106.1-202z"/>
+</svg>
+            </span>
+          </a>
+        
+              </div>
+    </div>
+  </aside>
+
+  <!-- The Article -->
+  <article class="grid gap-4 flex-grow content-start">
+    <ol class="breadcrumb"><li><a href="https://vsd.fr/">Accueil</a></li>  <li><a href="https://vsd.fr/societe/">Société</a></li>  <li class="breadcrumb_last" aria-current="page">Roberto Alagna</li></ol>
+    <!-- Header -->
+    <div class="font-title font-light grid gap-3 leading-8">
+  <!-- Title -->
+  <h1 class="font-bold text-2xl md:text-3xl font-bold inline ">Roberto Alagna</h1> 
+
+      <h2 class="text-xl">En quelques années, le ténor est devenu l’une des figures majeures de l’art lyrique.&nbsp; Il se produit dans tous les opéras de la planète,  et a singulièrement dépoussiéré l’image du chant classique.Au propre comme au figuré, Roberto  Alagna est un ténor&nbsp;: une voix unique dans le monde lyrique et une star incontournable dans ce milieu attaché aux traditions – qu’il n’a d’ailleurs jamais manqué de bousculer</h2>
+  
+  <div class="text-gray-800 text-sm flex justify-between text-gray-500 gap-3">
+    <span>      Publié le <time datetime="2006-05-10T15:08:00+00:00">10 mai 2006 à 17:08</time>
+    </span>
+    <span>Écrit par
+      <a class="text-primary font-normal" href="https://vsd.fr/author/vsd-fr-global-prod-_0zx5o1981kfe/">
+        La Rédaction      </a>
+    </span>
+  </div>
+</div>    
+    <!-- Featured Image -->
+    
+          
+  <figure id="thumbnail" class="relative overflow-hidden aspect-video bg-gray-300 -md:max-h-[480px] md:max-h-[600px]">
+    <img width="480" height="360" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20480%20360'%3E%3C/svg%3E" class="no-lazyload cover object-cover w-full h-full wp-post-image" alt="" decoding="async" data-lazy-srcset="https://vsd.fr/wp-content/uploads/2023/06/1309_1_f50d2dafea1e0ef7d0303fdb34186016.jpg 480w, https://vsd.fr/wp-content/uploads/2023/06/1309_1_f50d2dafea1e0ef7d0303fdb34186016-300x225.jpg 300w, https://vsd.fr/wp-content/uploads/2023/06/1309_1_f50d2dafea1e0ef7d0303fdb34186016-192x144.jpg 192w, https://vsd.fr/wp-content/uploads/2023/06/1309_1_f50d2dafea1e0ef7d0303fdb34186016-384x288.jpg 384w, https://vsd.fr/wp-content/uploads/2023/06/1309_1_f50d2dafea1e0ef7d0303fdb34186016-90x67.jpg 90w, https://vsd.fr/wp-content/uploads/2023/06/1309_1_f50d2dafea1e0ef7d0303fdb34186016-180x135.jpg 180w, https://vsd.fr/wp-content/uploads/2023/06/1309_1_f50d2dafea1e0ef7d0303fdb34186016-407x305.jpg 407w" data-lazy-sizes="(max-width: 480px) 100vw, 480px" data-lazy-src="https://vsd.fr/wp-content/uploads/2023/06/1309_1_f50d2dafea1e0ef7d0303fdb34186016.jpg" /><noscript><img width="480" height="360" src="https://vsd.fr/wp-content/uploads/2023/06/1309_1_f50d2dafea1e0ef7d0303fdb34186016.jpg" class="no-lazyload cover object-cover w-full h-full wp-post-image" alt="" decoding="async" srcset="https://vsd.fr/wp-content/uploads/2023/06/1309_1_f50d2dafea1e0ef7d0303fdb34186016.jpg 480w, https://vsd.fr/wp-content/uploads/2023/06/1309_1_f50d2dafea1e0ef7d0303fdb34186016-300x225.jpg 300w, https://vsd.fr/wp-content/uploads/2023/06/1309_1_f50d2dafea1e0ef7d0303fdb34186016-192x144.jpg 192w, https://vsd.fr/wp-content/uploads/2023/06/1309_1_f50d2dafea1e0ef7d0303fdb34186016-384x288.jpg 384w, https://vsd.fr/wp-content/uploads/2023/06/1309_1_f50d2dafea1e0ef7d0303fdb34186016-90x67.jpg 90w, https://vsd.fr/wp-content/uploads/2023/06/1309_1_f50d2dafea1e0ef7d0303fdb34186016-180x135.jpg 180w, https://vsd.fr/wp-content/uploads/2023/06/1309_1_f50d2dafea1e0ef7d0303fdb34186016-407x305.jpg 407w" sizes="(max-width: 480px) 100vw, 480px" /></noscript>    
+      </figure>
+    
+    <!-- Before Content -->
+    
+  <!-- Summary -->
+  
+
+    
+    <!-- Content + tags -->
+    <div id="post-content" class="
+  content-style
+  grid gap-6 font-medium
+  [&>*]:m-0
+  [&>p:last-of-type]:order-11 [&>p:last-of-type~*]:order-12
+">
+  
+  <div 
+    id="inread_1"
+    class="ad-placeholder not-prose -md:!h-[350px] md:!h-[350px] "
+  >
+  </div>
+
+<p>En quelques années, le ténor est devenu l’une des figures majeures de l’art lyrique.&nbsp; Il se produit dans tous les opéras de la planète,  et a singulièrement dépoussiéré l’image du chant classique.Au propre comme au figuré, Roberto  Alagna est un ténor&nbsp;: une voix unique dans le monde lyrique et une star incontournable dans ce milieu attaché aux traditions – qu’il n’a d’ailleurs jamais manqué de bousculer</p>
+
+<p><strong>En quelques années, le ténor est devenu l’une des figures majeures de l’art lyrique.&nbsp; Il se produit dans tous les opéras de la planète,  et a singulièrement dépoussiéré l’image du chant classique.</strong></p>
+
+<p>Au propre comme au figuré, Roberto  Alagna est un ténor&nbsp;: une voix unique dans le monde lyrique et une star incontournable dans ce milieu attaché aux traditions – qu’il n’a d’ailleurs jamais manqué de bousculer. Respecté par l’intelligentsia et adoubé par le public populaire – qui s’est arraché son dernier album* (plus de 350 000 exemplaires vendus), il sera bientôt l’invité principal d’un samedi soir de Drucker sur France 2. Avec son épouse Angela Gheorghiu, ils forment le duo le plus glamour de la scène lyrique. </p>
+
+<p><strong>Naissance</strong> le 7 juin 1963, à Clichy-sous-Bois (Seine-Saint-Denis), dans un garage prêté par un ami de son père, maçon. Ses parents sont des immigrants siciliens d’origine espagnole. Son père, qui a la fibre artistique, chante toute la journée. Sa mère, couturière puis assistante maternelle, se passionne pour l’art lyrique&nbsp;: fan de Luis Mariano, elle enregistre ses films au magnétophone quand ils sont diffusés à la télévision.</p>
+
+<p><strong>La fratrie.</strong> Roberto est l’aîné de quatre enfants&nbsp;: ses deux frères cadets sont artistes (musiciens, peintres, sculpteurs…) et sa sœur travaille avec lui, notamment pour gérer ses plannings. </p>
+
+<p><strong>Nouba familiale.</strong> Chez les Alagna, on chante et on improvise des spectacles tous les dimanches dans le salon. On sort les mandolines, on tape sur les tables et on reprend les tubes siciliens ou certains airs d’opéra. C’est comme ça que Roberto découvre la musique. Il observe attentivement son père à la guitare et finit ainsi par apprendre à en jouer, sans avoir jamais pris de cours. Trop pudique pour chanter, il se contente d’accompagner les chants et compose en secret des mélodies.</p>
+
+<p><strong>Hypersensible.</strong>&nbsp; Le jeune Roberto est un enfant timide et craintif. Il chante ses premières chansons en cachette, uniquement face à sa sœur, tenue de garder le secret. Fasciné par le cirque, il envisage un temps de devenir acrobate après que des forains, de passage dans sa ville, lui ont enseigné comment marcher sur les mains.</p>
+
+<p><strong>Pizzaïolo.</strong> À 15 ans, malgré l’opposition de ses parents, il commence à chanter devant un public. Tous les week-ends, il  interprète des standards italiens et français dans la pizzeria d’un de ses ex-camarades de classe. Le succès est tel que, les jours de son passage, les réservations pour le restaurant doivent s’effectuer sur liste d’attente.</p>
+
+<p><strong>Maître. </strong>Deux ans plus tard, il enchaîne dans les cabarets parisiens (trois par soir) et interprète, de minuit à 6 heures, près de soixante-dix tubes de variété internationale qu’il chante phonétiquement en italien, français, anglais, hébreu ou espagnol. Puis il dort trois heures et, dans la journée, prend des cours de chant avec un professeur cubain qui le fait passer entre les autres élèves pour lui éviter de payer. &nbsp;</p>
+
+<p><strong>Palmarès.</strong> En 1988, il reçoit le premier prix du concours Pavarotti, à Philadelphie. Une distinction qui propulse sa carrière… Mais il doit se rendre en coup de vent à sa remise&nbsp;: alors en pleine répétition en Angleterre pour un spectacle, il est juste autorisé à aller chercher son prix puis à rentrer… sans chanter avec Pavarotti, comme le veut l’usage de la  cérémonie. Du jamais-vu ! &nbsp;</p>
+
+<p><strong>Couple idéal.</strong> Le 26 avril 1996, à la fin d’une représentation, sur la scène du Metropolitain Opera, Rudolph Giuliani, alors maire de New York, unit Roberto Alagna avec la soprano austro-roumaine Angela Gheorghiu. Dès lors, ils deviennent le couple star du monde de l’opéra et multiplient les spectacles en duo. Avant et après chacune de leurs apparitions ensemble, Roberto lui offre un bouquet de fleurs. Le couple vit en Suisse.</p>
+
+<p><strong>Show papal. </strong>En 2002, il donne deux  concerts pour Jean-Paul II, à Rome. À cette occasion, il interprète une chanson sur un texte  signé par le saint-père en personne. Lequel  l’invite ensuite dans sa résidence privée de Castel Gandolfo pour un récital intime. Le pape en  profite pour bénir le chanteur et son épouse, à qui il offre aussi un chapelet.</p>
+
+<p><strong>Refuge</strong>. C’est sous la douche qu’il dit se sentir le plus zen. Il en profite souvent pour effectuer des vocalises et explorer sa voix jusqu’à des limites extrêmes. Ses frères lui suggèrent d’ailleurs régulièrement d’enregistrer les prouesses de ces sessions très privées. </p>
+
+<p><strong>Grosse tête.</strong> il perd environ 3 à 4 kilos au cours de chaque spectacle. ses pantalons de scène disposent d’ailleurs de ceintures intérieures spéciales pour leur éviter de glisser alors qu’il mincit en direct. Son visage n’a pas cessé de gonfler au fil du temps. Une évolution due à son activité&nbsp;: l’effort musculaire répété imposé par le chant transforme la morphologie faciale et accroît son volume. Pathologie subie par tous les grands ténors. &nbsp;<br> &nbsp;&nbsp; <br>(*) <i>Roberto Alagna chante Luis Mariano&nbsp;</i> (Universal Classic).&nbsp;Sur la scène des Chorégies d’Orange pour Aïda, du 8 au 11 juillet. Et à Montpellier, le 28 juillet.</p>
+
+  <div 
+    id="inread_3"
+    class="ad-placeholder not-prose -md:!h-[600px] md:!h-[350px] "
+  >
+  </div>
+
+  <!-- Tags -->
+  
+
+  
+  
+  <div id="consent-block" class="hidden cv-auto not-prose absolute bottom-0 z-20 h-[80%] md:h-[75%] backdrop-blur-[5px] w-[calc(100%_+30px)] left-[-15px]">
+    <div class="m-3 bg-white p-6 gap-3 text-center border sticky top-20 space-y-2 shadow-lg">
+      <div class="text-xl font-bold">Pour lire la suite, soutenez VSD.fr</div>
+      <div>En acceptant les cookies</div>
+      <a href="javascript:Didomi.notice.show()" class="px-3 py-1 bg-primary text-black text-center">J'accepte les cookies</a>
+      <div class="inline-flex items-center justify-center w-full">
+        <hr class="w-64 h-px my-6 bg-gray-200 border-0 ">
+        <span class="absolute px-3 font-medium text-gray-400 -translate-x-1/2 bg-white left-1/2">OU</span>
+      </div>
+      <div>En vous abonnant au magazine</div>
+            <a href="https://www.heroeskiosk.fr/detail/publication/detail-left-large/693" rel="noopener, nofollow" target="_blank" class="px-3 py-1 bg-primary text-black text-center">Je m'abonne au magazine</a>
+    </div>
+  </div>
+</div> 
+
+    <!-- After Content -->
+    
+
+    <!-- Author -->
+              <div class="flex flex-wrap justify-end bg-primary-50 px-3 py-2 gap-2 font-title">
+  <div class="flex gap-2 items-center flex-grow">
+            <span>Écrit par <a
+      class="text-primary-600 hover:text-primary/80 transition-colors"
+      href="https://vsd.fr/author/vsd-fr-global-prod-_0zx5o1981kfe/"
+    >
+      La Rédaction    </a></span> 
+  </div>
+
+  <div class="flex items-center gap-3">
+      </div>
+</div>    
+    <div class="md:hidden px-5 py-4 bg-gradient-to-br from-blue-50 via-primary/10 to-blue-50 grid gap-3">
+      <div id="share-button" class="md:hidden py-2 px-2 w-full bg-white text-black flex gap-2 justify-center items-center font-title cursor-pointer transition-colors">
+        Partage cet article partout
+        <span class="w-6">
+          <svg width="25" height="25" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+	<path fill="currentColor" d="M17,8h2c1.105,0,2,0.895,2,2v9c0,1.105-0.895,2-2,2H5c-1.105,0-2-0.895-2-2v-9c0-1.105,0.895-2,2-2h2v2H5v9h14v-9h-2V8z     M6.5,5.5l1.414,1.414L11,3.828V14h2V3.828l3.086,3.086L17.5,5.5L12,0L6.5,5.5z"/>
+</svg>
+        </span>
+      </div>
+      <script type="rocketlazyloadscript">
+        const btn = document.getElementById("share-button");
+        if (navigator.share) {
+          // Show button if it supports webShareAPI
+          btn.style.display = "flex";
+          btn.addEventListener("click", () =>
+            webShareAPI("Roberto Alagna", "En quelques ann\u00e9es, le t\u00e9nor est devenu l\u2019une des figures majeures de l\u2019art lyrique.&nbsp; Il se produit dans tous les op\u00e9ras de la plan\u00e8te, \u2028et a singuli\u00e8rement d\u00e9poussi\u00e9r\u00e9 l\u2019image du chant classique.Au propre comme au figur\u00e9, Roberto \u2028Alagna est un t\u00e9nor&nbsp;: une voix unique dans le monde lyrique et une star incontournable dans ce milieu attach\u00e9 aux traditions \u2013 qu\u2019il n\u2019a d\u2019ailleurs jamais manqu\u00e9 de bousculer", "https:\/\/vsd.fr\/19745-roberto-alagna\/")
+          );
+        } else {
+          // Hide button if it doesn't supports webShareAPI
+          btn.style.display = "none";
+        }
+
+        // function for web share api
+        function webShareAPI(header, description, link) {
+          navigator
+            .share({
+              title: header,
+              text: description,
+              url: link,
+            })
+            .then(() => console.log("Successful share"))
+            .catch((error) => console.log("Error sharing", error));
+        }
+      </script>
+      <!-- END SHARE -->
+
+          </div>
+  </article>
+</div>
+
+
+
+  <div class="container cv-auto">
+    <div id="taboola-below-article" class="max-w-[calc(100vw_-_32px)] overflow-hidden"></div>
+    <script type="rocketlazyloadscript" data-rocket-type="text/javascript"> 
+      window._taboola = window._taboola || [];
+      _taboola.push({
+        mode: 'thumbnails-a-1x3',
+        container: 'taboola-below-article',
+        placement: 'Below Article Thumbnails New',
+        target_type: 'mix'
+      });
+    </script>
+  </div>
+
+  <!-- Digiteka. id: digiteka -->
+  <link rel="preload" as="script" fetchpriority="high" href="https://cdn.digiteka.com/media/js/common/inread_manager.js">
+  <script type="rocketlazyloadscript">
+    var DTK_MDTK = window.dataLayer_datas.vp_is_mobile ? '01055468' : '01264610';
+    var DTK_ZONE = 1;
+    var DTK_LAZYLOAD = true;
+    var DTK_INREAD = [];
+  </script>
+  <script type="rocketlazyloadscript">
+    window.ayManagerEnv = window.ayManagerEnv || { cmd: [] };
+
+    window.ayManagerEnv.cmd.push(() => {
+      ayManagerEnv.onEvent('afterDefineSlot', function(adUnitInstanceCode, slot) {
+        const slotElementId = slot.getSlotElementId();
+        if(!slotElementId.includes('inread_2')) return;
+
+        DTK_INREAD = [slotElementId];
+        const script = document.createElement('script');
+        script.src = 'https://cdn.digiteka.com/media/js/common/inread_manager.js';
+        script.async = true; // ou false selon ton besoin
+        document.head.appendChild(script);
+      });
+    });
+  </script>
+
+    </main>
+
+    <footer class="bg-primary text-white py-8">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="relative mt-10 border border-white rounded-lg p-6">
+              <!-- Logo -->
+              <div class="absolute left-1/2 -translate-x-1/2 -top-7 bg-primary rounded-lg px-4 py-2 inline-block">
+                <img
+                  alt="VSD - Le magazine sur l’actualité et les people – Voir Savoir Découvrir"
+                  src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20120%2040'%3E%3C/svg%3E"
+                  width="120"
+                  height="40"
+                  alt="VSD"
+                  class="self-center md:col-span-2 h-10 block object-contain"
+                data-lazy-src="https://vsd.fr/wp-content/themes/youngid/assets/images/logo_vsd_white.png?v=1758893164" ><noscript><img
+                  alt="VSD - Le magazine sur l’actualité et les people – Voir Savoir Découvrir"
+                  src="https://vsd.fr/wp-content/themes/youngid/assets/images/logo_vsd_white.png?v=1758893164"
+                  width="120"
+                  height="40"
+                  alt="VSD"
+                  class="self-center md:col-span-2 h-10 block object-contain"
+                ></noscript>
+              </div>
+              
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mt-6">
+                  <!-- Rubriques -->
+                  <div>
+                      <div class="text-lg font-semibold mb-4 text-white font-title uppercase">Rubriques</div>
+                                              <nav class="menu-menu-burger-rubriques-container"><ul id="menu_footer_categories" class="menu-footer"><li class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-71464"><a href="https://vsd.fr/actu-people/">Actu People</a></li>
+<li class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-71467"><a href="https://vsd.fr/tele/">Télé</a></li>
+<li class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-71465"><a href="https://vsd.fr/loisirs/">Loisirs</a></li>
+<li class="menu-item menu-item-type-taxonomy menu-item-object-category current-post-ancestor current-menu-parent current-post-parent menu-item-71463"><a href="https://vsd.fr/societe/">Société</a></li>
+<li class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-71466"><a href="https://vsd.fr/culture/">Culture</a></li>
+</ul></nav>                                        </div>
+
+                  <!-- Sujets du moment -->
+                  <div>
+                    <div class="text-lg font-semibold mb-4 text-white font-title uppercase">Sujets du moment</div>
+                    <ul class="grid gap-2 justify-items-start text-sm text-primary">
+                                                                                                                      <li>
+                            <a href="https://vsd.fr/tag/sport/"  class="bg-white px-2 py-1 rounded">Sport</a>
+                          </li>
+                                                  <li>
+                            <a href="https://vsd.fr/tag/bien-etre/"  class="bg-white px-2 py-1 rounded">Bien-être</a>
+                          </li>
+                                                  <li>
+                            <a href="https://vsd.fr/tag/mimie-mathy/"  class="bg-white px-2 py-1 rounded">Mimie Mathy</a>
+                          </li>
+                                                  <li>
+                            <a href="https://vsd.fr/tag/pascal-praud/"  class="bg-white px-2 py-1 rounded">Pascal Praud</a>
+                          </li>
+                                                  <li>
+                            <a href="https://vsd.fr/tag/renaud/"  class="bg-white px-2 py-1 rounded">Renaud</a>
+                          </li>
+                                                  <li>
+                            <a href="https://vsd.fr/tag/charlotte-gainsbourg/"  class="bg-white px-2 py-1 rounded">Charlotte Gainsbourg</a>
+                          </li>
+                                                  <li>
+                            <a href="https://vsd.fr/tag/orlando-bloom/"  class="bg-white px-2 py-1 rounded">Orlando Bloom</a>
+                          </li>
+                                                  <li>
+                            <a href="https://vsd.fr/tag/nicolas-sarkozy/"  class="bg-white px-2 py-1 rounded">Nicolas Sarkozy</a>
+                          </li>
+                                                  <li>
+                            <a href="https://vsd.fr/tag/meghan-markle/"  class="bg-white px-2 py-1 rounded">Meghan Markle</a>
+                          </li>
+                                                  <li>
+                            <a href="https://vsd.fr/tag/bertrand-chameroy/"  class="bg-white px-2 py-1 rounded">Bertrand Chameroy</a>
+                          </li>
+                                                  <li>
+                            <a href="https://vsd.fr/tag/jean-jacques-goldman/"  class="bg-white px-2 py-1 rounded">Jean-Jacques Goldman</a>
+                          </li>
+                                                  <li>
+                            <a href="https://vsd.fr/tag/cyril-lignac/"  class="bg-white px-2 py-1 rounded">Cyril Lignac</a>
+                          </li>
+                                                                  </ul>
+                  </div>
+
+                  <div class="space-y-6">
+                      <!-- À propos -->
+                      <div>
+                          <div class="text-lg font-semibold mb-4 text-white font-title uppercase">À PROPOS</div>
+                                                      <nav class="menu-footer-container"><ul id="menu_footer_about" class="menu-footer"><li id="menu-item-50298" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-privacy-policy menu-item-50298"><a rel="privacy-policy" href="https://vsd.fr/privacy-policy/">Politique des données personnelles</a></li>
+<li id="menu-item-32847" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-32847"><a href="https://vsd.fr/mentions-legales/">Mentions légales</a></li>
+<li id="menu-item-71523" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-71523"><a href="https://vsd.fr/qui-sommes-nous/">Qui sommes-nous ?</a></li>
+<li id="menu-item-58571" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-58571"><a href="https://vsd.fr/cgu/">CGU</a></li>
+<li id="menu-item-71526" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-71526"><a href="https://vsd.fr/intelligence-artificielle/">Intelligence Artificielle</a></li>
+<li id="menu-item-71529" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-71529"><a href="https://vsd.fr/flux-rss/">Flux RSS</a></li>
+<li id="menu-item-71532" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-71532"><a href="https://vsd.fr/la-redaction-de-vsd-fr/">La rédaction de vsd.fr</a></li>
+<li><a href="javascript:Didomi.preferences.show()">Cookies</a></li></ul></nav>                                                </div>
+                      
+                      <!-- Groupe Heroes -->
+                      <div>
+                        <div class="text-lg font-semibold mb-3 text-white font-title uppercase">GROUPE HEROES</div>
+                        <ul class="space-y-2">
+                                                                                <li>
+                              <a href="https://www.public.fr/" rel="noopener, nofollow" target="_blank" class="h-8 text-white">
+                                <img width="792" height="298"
+                                  src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20792%20298'%3E%3C/svg%3E"
+                                  alt="Logo Public"
+                                  class="h-8 w-auto block"
+                                data-lazy-src="https://vsd.fr/wp-content/themes/youngid/assets/images/logo_public_white.svg" ><noscript><img width="792" height="298"
+                                  src="https://vsd.fr/wp-content/themes/youngid/assets/images/logo_public_white.svg"
+                                  alt="Logo Public"
+                                  class="h-8 w-auto block"
+                                ></noscript>
+                              </a>
+                            </li>
+                                                                                                          <li>
+                              <a href="https://heroestyle.com/" rel="noopener, nofollow" target="_blank" class="h-8">
+                                <img width="841" height="280"
+                                  src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20841%20280'%3E%3C/svg%3E"
+                                  alt="Logo Heroes Style"
+                                  class="h-8 w-auto block"
+                                data-lazy-src="https://vsd.fr/wp-content/themes/youngid/assets/images/logo_heroestyle_white.svg" ><noscript><img width="841" height="280"
+                                  src="https://vsd.fr/wp-content/themes/youngid/assets/images/logo_heroestyle_white.svg"
+                                  alt="Logo Heroes Style"
+                                  class="h-8 w-auto block"
+                                ></noscript>
+                              </a>
+                            </li>
+                                                    <li>
+                            <a href="https://www.heroeskiosk.fr/" rel="noopener, nofollow" target="_blank" class="h-6">
+                              <img width="6417" height="685"
+                                src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%206417%20685'%3E%3C/svg%3E"
+                                alt="Logo Heroes Kiosk"
+                                class="h-6 w-auto block"
+                              data-lazy-src="https://vsd.fr/wp-content/themes/youngid/assets/images/logo_heroes_kiosk_white.png" ><noscript><img width="6417" height="685"
+                                src="https://vsd.fr/wp-content/themes/youngid/assets/images/logo_heroes_kiosk_white.png"
+                                alt="Logo Heroes Kiosk"
+                                class="h-6 w-auto block"
+                              ></noscript>
+                            </a>
+                          </li>
+                        </ul>
+                      </div>
+                  </div>
+
+                  <div class="space-y-6">
+                                                            
+                    <!-- Suivez-nous -->
+                    <div>
+                      <div class="text-lg font-semibold mb-3 text-white font-title uppercase">SUIVEZ-NOUS</div>
+                      <div class="grid gap-2 justify-items-start text-sm text-primary">
+                                                                          <a 
+                            href="https://news.google.com/publications/CAAqHggKIhhDQklTREFnTWFnZ0tCblp6WkM1bWNpZ0FQAQ"
+                            rel="noopener, nofollow"
+                            target="_blank"
+                            aria-label="Notre page Google News" 
+                            class="bg-white px-2 py-1 rounded"
+                          >Sur Google News</a>
+                        
+                                                
+
+                                                
+                                                                      </div>
+                    </div>
+                  </div>
+              </div>
+          </div>
+          
+          <!-- Réseaux sociaux -->
+          <div class="flex justify-center gap-3 mt-8 mb-8 text-primary [&_svg]:w-5 [&_svg]:h-5 [&>*]:rounded-full [&>*]:p-2 [&>*]:bg-white">
+                          <a href="https://www.facebook.com/VSDMag" rel="noopener, nofollow" target="_blank" alt="Logo facebook" title="Suis-nous sur facebook">
+                  <svg width="100%" height="100%" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Facebook</title><path fill="currentColor" d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>              </a>
+                          <a href="https://www.instagram.com/vsdmag/" rel="noopener, nofollow" target="_blank" alt="Logo instagram" title="Suis-nous sur instagram">
+                  <svg width="100%" height="100%" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Instagram</title><path fill="currentColor" d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227-.224.562-.479.96-.899 1.382-.419.419-.824.679-1.38.896-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421-.569-.224-.96-.479-1.379-.899-.421-.419-.69-.824-.9-1.38-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06l.045.03zm0 3.678c-3.405 0-6.162 2.76-6.162 6.162 0 3.405 2.76 6.162 6.162 6.162 3.405 0 6.162-2.76 6.162-6.162 0-3.405-2.76-6.162-6.162-6.162zM12 16c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm7.846-10.405c0 .795-.646 1.44-1.44 1.44-.795 0-1.44-.646-1.44-1.44 0-.794.646-1.439 1.44-1.439.793-.001 1.44.645 1.44 1.439z"/></svg>              </a>
+                          <a href="https://twitter.com/VSDMag" rel="noopener, nofollow" target="_blank" alt="Logo x" title="Suis-nous sur x">
+                  <svg width="100%" height="100%" viewBox="0 0 1200 1227" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill="currentColor" d="M714.163 519.284L1160.89 0H1055.03L667.137 450.887L357.328 0H0L468.492 681.821L0 1226.37H105.866L515.491 750.218L842.672 1226.37H1200L714.137 519.284H714.163ZM569.165 687.828L521.697 619.934L144.011 79.6944H306.615L611.412 515.685L658.88 583.579L1055.08 1150.3H892.476L569.165 687.854V687.828Z" />
+</svg>
+              </a>
+                      </div>
+          
+          <!-- Copyright -->
+          <p class="text-sm text-white flex items-center justify-center gap-2 mt-10">
+              Un site pensé et développé par 
+              <a href="https://www.youngid.fr/" alt="Logo Young ID" rel="noopener, nofollow" target="_blank" class="h-8">
+                <img width="655" height="267"
+                  src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20655%20267'%3E%3C/svg%3E"
+                  alt="Logo Young ID"
+                  class="h-full w-auto block"
+                data-lazy-src="https://vsd.fr/wp-content/themes/youngid/assets/images/logo_youngid_blanc.svg" ><noscript><img width="655" height="267"
+                  src="https://vsd.fr/wp-content/themes/youngid/assets/images/logo_youngid_blanc.svg"
+                  alt="Logo Young ID"
+                  class="h-full w-auto block"
+                ></noscript>
+              </a>
+          </p>
+      </div>
+    </footer>
+
+        <!-- PPID -->
+    <script type="rocketlazyloadscript">
+      window.googletag = window.googletag || {cmd: []};
+      googletag.cmd.push(function() {
+        googletag.pubads().setPublisherProvidedId("014f66d1c0f4e0f187ebc1257785188e");
+      });
+    </script>
+    <script type="rocketlazyloadscript" data-rocket-type="text/javascript" data-rocket-src="https://vsd.fr/wp-includes/js/dist/hooks.min.js?ver=4d63a3d491d11ffd8ac6" id="wp-hooks-js"></script>
+<script type="rocketlazyloadscript" data-rocket-type="text/javascript" data-rocket-src="https://vsd.fr/wp-includes/js/dist/i18n.min.js?ver=5e580eb46a90c2b997e6" id="wp-i18n-js"></script>
+<script type="rocketlazyloadscript" data-rocket-type="text/javascript" id="wp-i18n-js-after">
+/* <![CDATA[ */
+wp.i18n.setLocaleData( { 'text direction\u0004ltr': [ 'ltr' ] } );
+/* ]]> */
+</script>
+<script type="rocketlazyloadscript" data-minify="1" data-rocket-type="text/javascript" data-rocket-src="https://vsd.fr/wp-content/cache/min/1/wp-content/plugins/contact-form-7/includes/swv/js/index.js?ver=1752491728" id="swv-js" defer></script>
+<script type="rocketlazyloadscript" data-rocket-type="text/javascript" id="contact-form-7-js-translations">
+/* <![CDATA[ */
+( function( domain, translations ) {
+	var localeData = translations.locale_data[ domain ] || translations.locale_data.messages;
+	localeData[""].domain = domain;
+	wp.i18n.setLocaleData( localeData, domain );
+} )( "contact-form-7", {"translation-revision-date":"2024-10-17 17:27:10+0000","generator":"GlotPress\/4.0.1","domain":"messages","locale_data":{"messages":{"":{"domain":"messages","plural-forms":"nplurals=2; plural=n > 1;","lang":"fr"},"This contact form is placed in the wrong place.":["Ce formulaire de contact est plac\u00e9 dans un mauvais endroit."],"Error:":["Erreur\u00a0:"]}},"comment":{"reference":"includes\/js\/index.js"}} );
+/* ]]> */
+</script>
+<script type="rocketlazyloadscript" data-rocket-type="text/javascript" id="contact-form-7-js-before">
+/* <![CDATA[ */
+var wpcf7 = {
+    "api": {
+        "root": "https:\/\/vsd.fr\/wp-json\/",
+        "namespace": "contact-form-7\/v1"
+    },
+    "cached": 1
+};
+/* ]]> */
+</script>
+<script type="rocketlazyloadscript" data-minify="1" data-rocket-type="text/javascript" data-rocket-src="https://vsd.fr/wp-content/cache/min/1/wp-content/plugins/contact-form-7/includes/js/index.js?ver=1752491728" id="contact-form-7-js" defer></script>
+<script type="rocketlazyloadscript" data-rocket-type="text/javascript" id="rocket-browser-checker-js-after">
+/* <![CDATA[ */
+"use strict";var _createClass=function(){function defineProperties(target,props){for(var i=0;i<props.length;i++){var descriptor=props[i];descriptor.enumerable=descriptor.enumerable||!1,descriptor.configurable=!0,"value"in descriptor&&(descriptor.writable=!0),Object.defineProperty(target,descriptor.key,descriptor)}}return function(Constructor,protoProps,staticProps){return protoProps&&defineProperties(Constructor.prototype,protoProps),staticProps&&defineProperties(Constructor,staticProps),Constructor}}();function _classCallCheck(instance,Constructor){if(!(instance instanceof Constructor))throw new TypeError("Cannot call a class as a function")}var RocketBrowserCompatibilityChecker=function(){function RocketBrowserCompatibilityChecker(options){_classCallCheck(this,RocketBrowserCompatibilityChecker),this.passiveSupported=!1,this._checkPassiveOption(this),this.options=!!this.passiveSupported&&options}return _createClass(RocketBrowserCompatibilityChecker,[{key:"_checkPassiveOption",value:function(self){try{var options={get passive(){return!(self.passiveSupported=!0)}};window.addEventListener("test",null,options),window.removeEventListener("test",null,options)}catch(err){self.passiveSupported=!1}}},{key:"initRequestIdleCallback",value:function(){!1 in window&&(window.requestIdleCallback=function(cb){var start=Date.now();return setTimeout(function(){cb({didTimeout:!1,timeRemaining:function(){return Math.max(0,50-(Date.now()-start))}})},1)}),!1 in window&&(window.cancelIdleCallback=function(id){return clearTimeout(id)})}},{key:"isDataSaverModeOn",value:function(){return"connection"in navigator&&!0===navigator.connection.saveData}},{key:"supportsLinkPrefetch",value:function(){var elem=document.createElement("link");return elem.relList&&elem.relList.supports&&elem.relList.supports("prefetch")&&window.IntersectionObserver&&"isIntersecting"in IntersectionObserverEntry.prototype}},{key:"isSlowConnection",value:function(){return"connection"in navigator&&"effectiveType"in navigator.connection&&("2g"===navigator.connection.effectiveType||"slow-2g"===navigator.connection.effectiveType)}}]),RocketBrowserCompatibilityChecker}();
+/* ]]> */
+</script>
+<script type="text/javascript" id="rocket-preload-links-js-extra">
+/* <![CDATA[ */
+var RocketPreloadLinksConfig = {"excludeUris":"\/feed\/|\/wp-json\/|\/(?:.+\/)?feed(?:\/(?:.+\/?)?)?$|\/(?:.+\/)?embed\/|\/(index.php\/)?(.*)wp-json(\/.*|$)|\/refer\/|\/go\/|\/recommend\/|\/recommends\/","usesTrailingSlash":"1","imageExt":"jpg|jpeg|gif|png|tiff|bmp|webp|avif|pdf|doc|docx|xls|xlsx|php","fileExt":"jpg|jpeg|gif|png|tiff|bmp|webp|avif|pdf|doc|docx|xls|xlsx|php|html|htm","siteUrl":"https:\/\/vsd.fr","onHoverDelay":"100","rateThrottle":"3"};
+/* ]]> */
+</script>
+<script type="rocketlazyloadscript" data-rocket-type="text/javascript" id="rocket-preload-links-js-after">
+/* <![CDATA[ */
+(function() {
+"use strict";var r="function"==typeof Symbol&&"symbol"==typeof Symbol.iterator?function(e){return typeof e}:function(e){return e&&"function"==typeof Symbol&&e.constructor===Symbol&&e!==Symbol.prototype?"symbol":typeof e},e=function(){function i(e,t){for(var n=0;n<t.length;n++){var i=t[n];i.enumerable=i.enumerable||!1,i.configurable=!0,"value"in i&&(i.writable=!0),Object.defineProperty(e,i.key,i)}}return function(e,t,n){return t&&i(e.prototype,t),n&&i(e,n),e}}();function i(e,t){if(!(e instanceof t))throw new TypeError("Cannot call a class as a function")}var t=function(){function n(e,t){i(this,n),this.browser=e,this.config=t,this.options=this.browser.options,this.prefetched=new Set,this.eventTime=null,this.threshold=1111,this.numOnHover=0}return e(n,[{key:"init",value:function(){!this.browser.supportsLinkPrefetch()||this.browser.isDataSaverModeOn()||this.browser.isSlowConnection()||(this.regex={excludeUris:RegExp(this.config.excludeUris,"i"),images:RegExp(".("+this.config.imageExt+")$","i"),fileExt:RegExp(".("+this.config.fileExt+")$","i")},this._initListeners(this))}},{key:"_initListeners",value:function(e){-1<this.config.onHoverDelay&&document.addEventListener("mouseover",e.listener.bind(e),e.listenerOptions),document.addEventListener("mousedown",e.listener.bind(e),e.listenerOptions),document.addEventListener("touchstart",e.listener.bind(e),e.listenerOptions)}},{key:"listener",value:function(e){var t=e.target.closest("a"),n=this._prepareUrl(t);if(null!==n)switch(e.type){case"mousedown":case"touchstart":this._addPrefetchLink(n);break;case"mouseover":this._earlyPrefetch(t,n,"mouseout")}}},{key:"_earlyPrefetch",value:function(t,e,n){var i=this,r=setTimeout(function(){if(r=null,0===i.numOnHover)setTimeout(function(){return i.numOnHover=0},1e3);else if(i.numOnHover>i.config.rateThrottle)return;i.numOnHover++,i._addPrefetchLink(e)},this.config.onHoverDelay);t.addEventListener(n,function e(){t.removeEventListener(n,e,{passive:!0}),null!==r&&(clearTimeout(r),r=null)},{passive:!0})}},{key:"_addPrefetchLink",value:function(i){return this.prefetched.add(i.href),new Promise(function(e,t){var n=document.createElement("link");n.rel="prefetch",n.href=i.href,n.onload=e,n.onerror=t,document.head.appendChild(n)}).catch(function(){})}},{key:"_prepareUrl",value:function(e){if(null===e||"object"!==(void 0===e?"undefined":r(e))||!1 in e||-1===["http:","https:"].indexOf(e.protocol))return null;var t=e.href.substring(0,this.config.siteUrl.length),n=this._getPathname(e.href,t),i={original:e.href,protocol:e.protocol,origin:t,pathname:n,href:t+n};return this._isLinkOk(i)?i:null}},{key:"_getPathname",value:function(e,t){var n=t?e.substring(this.config.siteUrl.length):e;return n.startsWith("/")||(n="/"+n),this._shouldAddTrailingSlash(n)?n+"/":n}},{key:"_shouldAddTrailingSlash",value:function(e){return this.config.usesTrailingSlash&&!e.endsWith("/")&&!this.regex.fileExt.test(e)}},{key:"_isLinkOk",value:function(e){return null!==e&&"object"===(void 0===e?"undefined":r(e))&&(!this.prefetched.has(e.href)&&e.origin===this.config.siteUrl&&-1===e.href.indexOf("?")&&-1===e.href.indexOf("#")&&!this.regex.excludeUris.test(e.href)&&!this.regex.images.test(e.href))}}],[{key:"run",value:function(){"undefined"!=typeof RocketPreloadLinksConfig&&new n(new RocketBrowserCompatibilityChecker({capture:!0,passive:!0}),RocketPreloadLinksConfig).init()}}]),n}();t.run();
+}());
+/* ]]> */
+</script>
+<script>window.lazyLoadOptions=[{elements_selector:"img[data-lazy-src],.rocket-lazyload,iframe[data-lazy-src]",data_src:"lazy-src",data_srcset:"lazy-srcset",data_sizes:"lazy-sizes",class_loading:"lazyloading",class_loaded:"lazyloaded",threshold:300,callback_loaded:function(element){if(element.tagName==="IFRAME"&&element.dataset.rocketLazyload=="fitvidscompatible"){if(element.classList.contains("lazyloaded")){if(typeof window.jQuery!="undefined"){if(jQuery.fn.fitVids){jQuery(element).parent().fitVids()}}}}}},{elements_selector:".rocket-lazyload",data_src:"lazy-src",data_srcset:"lazy-srcset",data_sizes:"lazy-sizes",class_loading:"lazyloading",class_loaded:"lazyloaded",threshold:300,}];window.addEventListener('LazyLoad::Initialized',function(e){var lazyLoadInstance=e.detail.instance;if(window.MutationObserver){var observer=new MutationObserver(function(mutations){var image_count=0;var iframe_count=0;var rocketlazy_count=0;mutations.forEach(function(mutation){for(var i=0;i<mutation.addedNodes.length;i++){if(typeof mutation.addedNodes[i].getElementsByTagName!=='function'){continue}
+if(typeof mutation.addedNodes[i].getElementsByClassName!=='function'){continue}
+images=mutation.addedNodes[i].getElementsByTagName('img');is_image=mutation.addedNodes[i].tagName=="IMG";iframes=mutation.addedNodes[i].getElementsByTagName('iframe');is_iframe=mutation.addedNodes[i].tagName=="IFRAME";rocket_lazy=mutation.addedNodes[i].getElementsByClassName('rocket-lazyload');image_count+=images.length;iframe_count+=iframes.length;rocketlazy_count+=rocket_lazy.length;if(is_image){image_count+=1}
+if(is_iframe){iframe_count+=1}}});if(image_count>0||iframe_count>0||rocketlazy_count>0){lazyLoadInstance.update()}});var b=document.getElementsByTagName("body")[0];var config={childList:!0,subtree:!0};observer.observe(b,config)}},!1)</script><script data-no-minify="1" async src="https://vsd.fr/wp-content/plugins/wp-rocket/assets/js/lazyload/17.8.3/lazyload.min.js"></script><script>function lazyLoadThumb(e){var t='<img data-lazy-src="https://i.ytimg.com/vi/ID/hqdefault.jpg" alt="" width="480" height="360"><noscript><img src="https://i.ytimg.com/vi/ID/hqdefault.jpg" alt="" width="480" height="360"></noscript>',a='<button class="play" aria-label="play Youtube video"></button>';return t.replace("ID",e)+a}function lazyLoadYoutubeIframe(){var e=document.createElement("iframe"),t="ID?autoplay=1";t+=0===this.parentNode.dataset.query.length?'':'&'+this.parentNode.dataset.query;e.setAttribute("src",t.replace("ID",this.parentNode.dataset.src)),e.setAttribute("frameborder","0"),e.setAttribute("allowfullscreen","1"),e.setAttribute("allow", "accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"),this.parentNode.parentNode.replaceChild(e,this.parentNode)}document.addEventListener("DOMContentLoaded",function(){var e,t,p,a=document.getElementsByClassName("rll-youtube-player");for(t=0;t<a.length;t++)e=document.createElement("div"),e.setAttribute("data-id",a[t].dataset.id),e.setAttribute("data-query", a[t].dataset.query),e.setAttribute("data-src", a[t].dataset.src),e.innerHTML=lazyLoadThumb(a[t].dataset.id),a[t].appendChild(e),p=e.querySelector('.play'),p.onclick=lazyLoadYoutubeIframe});</script>
+    
+    <script type="rocketlazyloadscript" data-rocket-type="text/javascript">
+      window._taboola = window._taboola || [];
+      // Taboola AY integration
+      _taboola.push({
+        external_page_view:
+          ((window.performance.timing.navigationStart + window.performance.now()) * Math.random() * 1000000).toFixed() +
+          "|" +
+          window.location.host,
+      });
+      _taboola.push({flush: true});
+    </script>
+
+    <!-- CMP -->
+<script type="rocketlazyloadscript" data-rocket-type="text/javascript">
+window.didomiConfig = { cookies: { storageSources: { cookies: false, localStorage: true } } };
+window.gdprAppliesGlobally=false;(function(){function n(e){if(!window.frames[e]){if(document.body&&document.body.firstChild){var t=document.body;var r=document.createElement("iframe");r.style.display="none";r.name=e;r.title=e;t.insertBefore(r,t.firstChild)}else{setTimeout(function(){n(e)},5)}}}function e(r,a,o,c,d){function e(e,t,r,n){if(typeof r!=="function"){return}if(!window[a]){window[a]=[]}var i=false;if(d){i=d(e,n,r)}if(!i){window[a].push({command:e,version:t,callback:r,parameter:n})}}e.stub=true;e.stubVersion=2;function t(n){if(!window[r]||window[r].stub!==true){return}if(!n.data){return}var i=typeof n.data==="string";var e;try{e=i?JSON.parse(n.data):n.data}catch(t){return}if(e[o]){var a=e[o];window[r](a.command,a.version,function(e,t){var r={};r[c]={returnValue:e,success:t,callId:a.callId};if(n.source){n.source.postMessage(i?JSON.stringify(r):r,"*")}},a.parameter)}}if(typeof window[r]!=="function"){window[r]=e;if(window.addEventListener){window.addEventListener("message",t,false)}else{window.attachEvent("onmessage",t)}}}e("__tcfapi","__tcfapiBuffer","__tcfapiCall","__tcfapiReturn");n("__tcfapiLocator");(function(e,t){var r=document.createElement("link");r.rel="preconnect";r.as="script";var n=document.createElement("link");n.rel="dns-prefetch";n.as="script";var i=document.createElement("link");i.rel="preload";i.as="script";var a=document.createElement("script");a.id="spcloader";a.type="text/javascript";a["async"]=true;a.charset="utf-8";var o="https://sdk.privacy-center.org/"+e+"/loader.js?target_type=notice&target="+t;if(window.didomiConfig&&window.didomiConfig.user){var c=window.didomiConfig.user;var d=c.country;var s=c.region;if(d){o=o+"&country="+d;if(s){o=o+"&region="+s}}}r.href="https://sdk.privacy-center.org/";n.href="https://sdk.privacy-center.org/";i.href=o;a.src=o;var f=document.getElementsByTagName("script")[0];f.parentNode.insertBefore(r,f);f.parentNode.insertBefore(n,f);f.parentNode.insertBefore(i,f);f.parentNode.insertBefore(a,f)})("859b3a38-a5ba-4cd2-8752-9ef09fb49e24","hJnjqiMb")})();
+</script>
+    <!-- Fix content-visibility break width on resize -->
+    <script type="rocketlazyloadscript">
+    window.addEventListener('resize', () => {
+      // Disable content-visibility on resize
+      document.querySelectorAll('.cv-auto').forEach(block => {
+        block.classList.remove('cv-auto');
+      });
+    });
+    </script>
+
+    <script type="rocketlazyloadscript" data-minify="1" data-rocket-type="text/javascript" defer data-rocket-src="https://vsd.fr/wp-content/cache/min/1/wp-content/themes/youngid/assets/js/readmore.js?ver=1752491728"></script>
+
+      </body>
+</html>
+<!-- VersionD: 28/09/2025 -->
+<!-- VersionDT: 28/09/2025 08:57:15 -->
+<!-- VersionT: 1759049835 --><!--
+Performance optimized by Redis Object Cache. Learn more: https://wprediscache.com
+
+2320 objets récupérés (694 Ko) depuis Redis grâce à PhpRedis (v6.2.0).
+-->
+
+<!-- This website is like a Rocket, isn't it? Performance optimized by WP Rocket. Learn more: https://wp-rocket.me -->

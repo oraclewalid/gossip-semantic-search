@@ -1,0 +1,21 @@
+[project]
+name = "linkup-assesement"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "bs4>=0.0.2",
+    "fastapi[standard]>=0.117.1",
+    "numpy<2",
+    "pandas>=2.3.2",
+    "psycopg2-binary>=2.9.10",
+    "sentence-transformers==2.7.0",
+    "torch==2.2.2",
+    "ultimate-sitemap-parser>=1.6.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.4.2",
+]
