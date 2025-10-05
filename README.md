@@ -120,6 +120,7 @@ uv run embeddings/src/embeddings.py
 # Start API server
 uv run fastapi dev api/src/api.py  
 
+curl -X POST "http://localhost:8000/v1/search" -H "Content-Type: application/json"  -d '{"q": "hallyday johny", "limit":2}' | jq "."
 # Open the page search.html
 
 ```
