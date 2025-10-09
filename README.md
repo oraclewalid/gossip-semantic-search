@@ -91,14 +91,14 @@ The architecture consisting of data ingestion, processing, and retrieval layers:
 
 #### Embedding Module
 - **Deduplication:** Detect and skip duplicate content using content hashing
-- **Model Optimization:** Benchmark different embedding models (e.g., all-mpnet-base-v2, multilingual models)
-- **Batch Processing:** Process documents in batches to improve throughput and memory efficiency
-- **HTML Cleaning:** Use specialized libraries (BeautifulSoup, html2text) for better text extraction
+- **Model Optimization:** Benchmark different embedding models
+- **Batch Processing:** Process documents in batches to improve throughput
+- **HTML Cleaning:** Use specialized libraries (BeautifulSoup, ...) for better text extraction
 - **Incremental Updates:** Support updating existing embeddings without full reprocessing
 
 #### API Module
 - **Separation of Concerns:** Extract search logic into a dedicated service layer, separate from API routes
-- **Testing:** Add comprehensive unit and integration tests for all endpoints
+- **Testing:** Add unit and integration tests for all endpoints
 - **Validation:** Implement request/response validation with Pydantic models
 - **Error Responses:** Return meaningful error messages with proper HTTP status codes
 - **Performance:** Add query result caching and database connection pooling tuning
@@ -111,8 +111,8 @@ uv should be instaled [https://docs.astral.sh/uv/getting-started/installation/](
 export DATABASE_URL='postgresql://user:pass@localhost/db'
 
 # Scrape website (optional - dataset directory already contains sample data) 
-uv run scraper.py https://www.public.fr --max-pages 100
-uv run scraper.py https://vsd.fr --max-pages 100
+uv run scraper/src/scraper.py https://www.public.fr --max-pages 100
+uv run scraper/src/scraper.py https://vsd.fr --max-pages 100
 
 # Process and embed content
 uv run embeddings/src/embeddings.py
